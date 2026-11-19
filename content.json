@@ -224,6 +224,13 @@
         "description": "A high-octane 3D endless runner set across Hyderabad, featuring Balakrishna dashing through the city’s iconic streets, flyovers, and landmarks.",
         "liveUrl": "https://runner-in-hyd.vercel.app/",
         "githubUrl": "https://github.com/ESWAR8357/Runner_Game_in_HYD"
+      },
+      {
+        "type": "REACT · NODE.JS · MONGODB",
+        "title": "Fresh Prawns Online",
+        "description": "A full-stack storefront and owner dashboard for a Hyderabad prawn shop, with a product catalogue, live pricing and stock, customer accounts, checkout, order tracking, and pay-on-delivery workflows.",
+        "liveUrl": "https://freshprawnsonline.onrender.com/",
+        "githubUrl": "https://github.com/ESWAR8357/FreshPrawnsOnline"
       }
     ]
   },

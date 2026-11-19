@@ -157,7 +157,7 @@ module.exports = async function handler(request, response) {
       method: "POST",
       headers,
       body: JSON.stringify({
-        model: process.env.OLLAMA_MODEL || "gemma4",
+        model: process.env.OLLAMA_MODEL || "PowerOllama/safegemma",
         messages: [
           { role: "system", content: instructions },
           ...messages.map(({ role, content }) => ({ role, content })),

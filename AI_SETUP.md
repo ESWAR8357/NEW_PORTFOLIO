@@ -4,9 +4,7 @@ The portfolio's `/api/chat` function sends chat requests directly from Vercel to
 
 ## Recommended model
 
-Use `gemma4` for this portfolio assistant. It is a good fit for concise, instruction-following answers about the portfolio, has a 256K context window, and supports system messages. The Ollama API example uses the model name `gemma4`.
-
-Ollama currently lists Gemma 4 at **$0.14 per million input tokens** and **$0.40 per million output tokens**. The hosted API is billed by usage; a zero Ollama balance may prevent requests until usage is available again. Check current [Ollama pricing](https://ollama.com/pricing) before enabling it for public visitors.
+Use `PowerOllama/safegemma` as the model name. Its Ollama page marks it as cloud-capable and describes it as a safety-modified Gemma 4. The model can refuse some prompts. Check the model's current access and cost in your Ollama account; the API may return an insufficient-usage error if the account cannot use it.
 
 ## Setup on Vercel
 
@@ -16,7 +14,7 @@ Ollama currently lists Gemma 4 at **$0.14 per million input tokens** and **$0.40
 
    ```text
    OLLAMA_BASE_URL=https://ollama.com/api
-   OLLAMA_MODEL=gemma4
+   OLLAMA_MODEL=PowerOllama/safegemma
    OLLAMA_API_KEY=your-ollama-api-key
    ```
 
@@ -26,4 +24,4 @@ The API function calls `https://ollama.com/api/chat` with the key in an `Authori
 
 The assistant sends the portfolio facts and up to the last eight conversation turns on each request. It limits message size and applies a small in-memory rate limit per serverless instance. Cloud usage is metered by tokens, so longer chats use more input tokens.
 
-References: [Ollama API introduction](https://docs.ollama.com/api/introduction), [Gemma 4 on Ollama](https://ollama.com/library/gemma4), and [Vercel environment variables](https://vercel.com/docs/environment-variables).
+References: [Ollama API introduction](https://docs.ollama.com/api/introduction), [SafeGemma on Ollama](https://ollama.com/PowerOllama/safegemma), [Ollama pricing](https://ollama.com/pricing), and [Vercel environment variables](https://vercel.com/docs/environment-variables).
