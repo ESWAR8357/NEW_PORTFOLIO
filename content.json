@@ -231,6 +231,13 @@
         "description": "A full-stack storefront and owner dashboard for a Hyderabad prawn shop, with a product catalogue, live pricing and stock, customer accounts, checkout, order tracking, and pay-on-delivery workflows.",
         "liveUrl": "https://freshprawnsonline.onrender.com/",
         "githubUrl": "https://github.com/ESWAR8357/FreshPrawnsOnline"
+      },
+      {
+        "type": "REACT · TYPESCRIPT · NODE.JS · FIREBASE · MONGODB",
+        "title": "SkillBridge AI",
+        "description": "A full-stack career preparation workspace built with Codex, featuring interview practice, local resume analysis, skill-gap assessments, and learning roadmaps. Google sign-in and revision-checked MongoDB progress keep each account private and synchronized across devices. Deployed on Vercel with transparent rubric-based feedback.",
+        "liveUrl": "https://skillbridge-ai-ten-liart.vercel.app/",
+        "githubUrl": "https://github.com/ESWAR8357/skillbridge-ai"
       }
     ]
   },
