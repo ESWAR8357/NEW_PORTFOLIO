@@ -238,6 +238,13 @@
         "description": "A full-stack career preparation workspace built with Codex, featuring interview practice, local resume analysis, skill-gap assessments, and learning roadmaps. Google sign-in and revision-checked MongoDB progress keep each account private and synchronized across devices. Deployed on Vercel with transparent rubric-based feedback.",
         "liveUrl": "https://skillbridge-ai-ten-liart.vercel.app/",
         "githubUrl": "https://github.com/ESWAR8357/skillbridge-ai"
+      },
+      {
+        "type": "JAVA · PDFBOX · ZXING · VERCEL",
+        "title": "Event Digital Certificate Management System",
+        "description": "A Java portal for issuing event certificates. Admins can upload a participant CSV or enter names manually, then download PDFs individually or as a ZIP. Visitors can verify a certificate by entering its code or scanning the QR printed on it.",
+        "liveUrl": "https://edcms-snowy.vercel.app/",
+        "githubUrl": "https://github.com/ESWAR8357/EDCMS"
       }
     ]
   },
