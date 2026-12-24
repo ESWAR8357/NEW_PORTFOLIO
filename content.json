@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Tholeti Durgeswara Rao | Full Stack Dev",
-    "description": "Portfolio of Tholeti Durgeswara Rao, a web developer building clean frontend and MERN applications."
+    "description": "Portfolio of Tholeti Durgeswara Rao, a 2026 CSE graduate building React, MERN and Java applications with MongoDB and ServiceNow credentials."
   },
   "opening": {
     "ariaLabel": "Portfolio introduction",
@@ -70,9 +70,9 @@
     "name": "Tholeti Durgeswara Rao",
     "intro": "I build responsive web experiences and MERN applications with practical UI, clean structure, and a focus on real user flows.",
     "socialLinks": "Social links",
-    "social": ["LinkedIn", "GitHub", "Portfolio", "Instagram", "Telegram", "Resume"],
+    "social": ["LinkedIn", "GitHub", "Portfolio", "Instagram", "Telegram", "Resume", "Credly"],
     "statusTitle": "Current status",
-    "status": "Open to internships, web projects, and collaborative builds.",
+    "status": "Open to full-time frontend, full-stack, Java, ServiceNow, and software engineering opportunities.",
     "inspectLabel": "Developer tools easter egg hint",
     "inspectTeaser": "Psst... curious?",
     "inspectReveal": "Open Console with F12 and follow the clue."
@@ -251,7 +251,7 @@
   "certificates": {
     "kicker": "Professional credentials",
     "title": "Certificates",
-    "description": "Industry-recognized certifications and internships demonstrating practical skills across software development and enterprise platforms.",
+    "description": "Professional certifications, issuer-verifiable badges, and completed training programs across software development, cloud, and enterprise platforms.",
     "view": "View certificate",
     "openPdf": "Open PDF",
     "items": [
@@ -264,7 +264,7 @@
         "brand": "Amazon Web Services",
         "code": "AWS",
         "title": "Cloud Practitioner Essentials",
-        "description": "Completed June 24, 2026."
+        "description": "AWS Skill Builder course completion, June 24, 2026 (not an AWS certification exam)."
       },
       {
         "pdf": "assets/certificates/servicenow-cad.pdf",
@@ -330,7 +330,131 @@
         "title": "ReactJS",
         "description": "React JS Development course completion; date not listed on the certificate."
       }
-    ]
+    ],
+    "credly": {
+      "kicker": "Digital credentials • Credly",
+      "title": "Proof of learning.",
+      "description": "Explore credentials issued to me by MongoDB, ServiceNow, Microsoft and IBM SkillsBuild. Each badge links to its public Credly record for verification.",
+      "profileUrl": "https://www.credly.com/users/tholeti-durgeswara-rao",
+      "profileLabel": "Explore my Credly wallet",
+      "verifyLabel": "View credential",
+      "featuredHeading": "Featured certifications",
+      "moreLabel": "Explore more badges",
+      "sourceNote": "My public Credly wallet contains the complete, up-to-date collection.",
+      "documentsHeading": "Certificates & training documents",
+      "badges": [
+        {
+          "name": "MongoDB Associate Developer",
+          "issuer": "MongoDB",
+          "issued": "December 19, 2026",
+          "kind": "Certification",
+          "category": "Database development",
+          "url": "https://www.credly.com/badges/02906f17-6711-49ea-8f1b-e4aaa88481b4",
+          "image": "assets/badges/mongodb-associate-developer.webp",
+          "imageSource": "https://images.credly.com/images/650ebdbe-d526-4b47-b186-c1ab516b5a7c/image.png"
+        },
+        {
+          "name": "Certified Application Developer (CAD)",
+          "issuer": "ServiceNow",
+          "issued": "January 27, 2026",
+          "kind": "Certification",
+          "category": "Application development",
+          "url": "https://www.credly.com/badges/eca1c127-933a-47a2-9de2-8e12d6bc485c",
+          "image": "assets/badges/servicenow-cad.webp",
+          "imageSource": "https://images.credly.com/images/4291c91d-0de2-4294-93aa-a5e986d4368f/Credential_Badge_-_Certified_Application_Developer.png"
+        },
+        {
+          "name": "Certified System Administrator (CSA)",
+          "issuer": "ServiceNow",
+          "issued": "January 27, 2026",
+          "kind": "Certification",
+          "category": "Platform administration",
+          "url": "https://www.credly.com/badges/62a37d37-822c-4dca-812b-f6613fdb97d9",
+          "image": "assets/badges/servicenow-csa.webp",
+          "imageSource": "https://images.credly.com/images/cf2fd311-58c5-404e-b2aa-234b2ef7f994/Credential_Badge_-_Certified_System_Administrator.png"
+        },
+        {
+          "name": "AI Skills Fest 2026",
+          "issuer": "Microsoft",
+          "issued": "June 19, 2026",
+          "kind": "Digital badge",
+          "category": "AI learning",
+          "url": "https://www.credly.com/badges/ad22a5fc-ec5d-482e-90bf-63fb6c507785",
+          "image": "assets/badges/microsoft-ai-skills-fest.webp",
+          "imageSource": "https://images.credly.com/images/082c8d0c-5232-4597-b6c4-6bebcc4f3046/blob"
+        },
+        {
+          "name": "Getting Started with Cybersecurity",
+          "issuer": "IBM SkillsBuild",
+          "issued": "March 14, 2026",
+          "kind": "Digital badge",
+          "category": "Security learning",
+          "url": "https://www.credly.com/badges/51b68f76-654e-4011-aba1-b5394ab80bce",
+          "image": "assets/badges/ibm-getting-started-cybersecurity.webp",
+          "imageSource": "https://images.credly.com/images/0462da0b-41f3-4542-b312-b2fc69869129/Getting_20Started_20With_20CybersecurityBadge.png"
+        },
+        {
+          "name": "Cybersecurity Fundamentals",
+          "issuer": "IBM SkillsBuild",
+          "issued": "December 5, 2025",
+          "kind": "Digital badge",
+          "category": "Security learning",
+          "url": "https://www.credly.com/badges/81b4df60-bbcf-49eb-b231-9d0deaf908f2",
+          "image": "assets/badges/ibm-cybersecurity-fundamentals.webp",
+          "imageSource": "https://images.credly.com/images/50b96632-6cbb-40b7-ac0e-b83f49ff7f94/image.png"
+        },
+        {
+          "name": "MongoDB Basics for Students",
+          "issuer": "MongoDB",
+          "issued": "September 21, 2025",
+          "kind": "Digital badge",
+          "category": "Database learning",
+          "url": "https://www.credly.com/badges/d276523e-9164-4590-b8c1-35ba93aa6f50",
+          "image": "assets/badges/mongodb-basics.webp",
+          "imageSource": "https://images.credly.com/images/08974f21-b24f-4a0e-be9d-4ae904907259/blob"
+        },
+        {
+          "name": "Micro-Certification - Welcome to ServiceNow",
+          "issuer": "ServiceNow",
+          "issued": "July 7, 2025",
+          "kind": "Micro-certification",
+          "category": "Platform learning",
+          "url": "https://www.credly.com/badges/da8bef7b-ce64-4e6a-8b80-26421d9819e7",
+          "image": "assets/badges/servicenow-welcome.webp",
+          "imageSource": "https://images.credly.com/images/5a1dc59c-5961-40f6-88dd-3e6c366a3620/Credential_Badge_-_Micro-Cert_-_Welcome_to_ServiceNow.png"
+        },
+        {
+          "name": "Generative AI in Action",
+          "issuer": "IBM SkillsBuild",
+          "issued": "June 23, 2025",
+          "kind": "Digital badge",
+          "category": "AI learning",
+          "url": "https://www.credly.com/badges/4075dc69-a80f-46b5-a857-49d32faaf4fa",
+          "image": "assets/badges/ibm-generative-ai.webp",
+          "imageSource": "https://images.credly.com/images/8d1fe454-ecd2-40c1-b79f-b97ad326f8ea/Generative_20AI_20in_20action.png"
+        },
+        {
+          "name": "Micro-Certification - Flow Designer",
+          "issuer": "ServiceNow",
+          "issued": "May 14, 2025",
+          "kind": "Micro-certification",
+          "category": "Automation learning",
+          "url": "https://www.credly.com/badges/3e1c490f-b005-489a-8259-34b9c573b489",
+          "image": "assets/badges/servicenow-flow-designer.webp",
+          "imageSource": "https://images.credly.com/images/beeb766f-df49-437c-ba1a-ba609bd41cfd/Credential_Badge_-_Micro-Cert_-_Flow_Designer.png"
+        },
+        {
+          "name": "Artificial Intelligence Fundamentals",
+          "issuer": "IBM SkillsBuild",
+          "issued": "July 4, 2024",
+          "kind": "Digital badge",
+          "category": "AI learning",
+          "url": "https://www.credly.com/badges/07f31ac4-4738-4beb-b053-5c2eb95c472e",
+          "image": "assets/badges/ibm-ai-fundamentals.webp",
+          "imageSource": "https://images.credly.com/images/82b908e1-fdcd-4785-9d32-97f11ccbcf08/image.png"
+        }
+      ]
+    }
   },
   "skills": {
     "kicker": "Stack",
@@ -363,6 +487,7 @@
     "startConversation": "Start a conversation",
     "viewResume": "View resume",
     "backgroundWord": "CONNECT",
+    "credlyLabel": "Verified credentials",
     "cards": [
       { "index": "01", "category": "Professional", "name": "LinkedIn" },
       { "index": "02", "category": "Code & projects", "name": "GitHub" },
