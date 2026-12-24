@@ -22,6 +22,10 @@ function buildPortfolioContext() {
     .map((item) => `${item.title} — ${item.brand}: ${item.description}`)
     .join("\n");
 
+  const verifiedBadges = portfolio.certificates.credly.badges
+    .map((badge) => `${badge.name} — ${badge.issuer}; ${badge.kind}; issued ${badge.issued}.`)
+    .join("\n");
+
   return [
     `Name: ${portfolio.profile.name}`,
     `Role: ${portfolio.profile.role}`,
@@ -31,8 +35,10 @@ function buildPortfolioContext() {
     `Experience and training:\n${experience}`,
     `Projects:\n${projects}`,
     `Technical skills: ${portfolio.skills.items.map((item) => item.name).join(", ")}`,
-    `Certificates:\n${certificates}`,
-    "Contact channels available on the site: LinkedIn, GitHub, Portfolio, Instagram, Telegram, and Resume.",
+    `Certificates and training documents:\n${certificates}`,
+    `Public Credly badges:\n${verifiedBadges}`,
+    "The Certificates section links to individual issuer-verifiable badges and the complete Credly wallet. AWS Cloud Practitioner Essentials is a course completion, not the AWS Certified Cloud Practitioner exam certification.",
+    "Contact channels available on the site: LinkedIn, GitHub, Portfolio, Instagram, Telegram, Credly, and Resume.",
   ].join("\n\n");
 }
 
