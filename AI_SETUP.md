@@ -1,27 +1,13 @@
-# Connect the portfolio to Ollama Cloud
+# Ask Eswar: Gemini 3.5 Flash-Lite
 
-The portfolio's `/api/chat` function sends chat requests directly from Vercel to Ollama Cloud. You do not need to run Ollama or a model on your PC. The API key stays in Vercel and is never sent to the browser.
-
-## Recommended model
-
-Use `PowerOllama/safegemma` as the model name. Its Ollama page marks it as cloud-capable and describes it as a safety-modified Gemma 4. The model can refuse some prompts. Check the model's current access and cost in your Ollama account; the API may return an insufficient-usage error if the account cannot use it.
+The Vercel serverless function calls the official Gemini Developer API with a server-side key. All visitor answers use the public portfolio context. A clearly labeled deterministic portfolio FAQ works when Gemini is offline, unavailable, or not yet configured.
 
 ## Setup on Vercel
+1. Create a dedicated key in [Google AI Studio](https://aistudio.google.com/api-keys), preferably in an eligible free-tier project. Do not enable paid billing without approval.
+2. In the portfolio's Vercel project, add sensitive environment variable `GEMINI_API_KEY` for the appropriate deployment target.
+3. Set optional `GEMINI_MODEL` to `gemini-3.5-flash-lite` (the default). Redeploy after configuration.
+4. Verify `POST /api/chat` returns `source: "gemini"` and a grounded answer. `source: "portfolio-faq"` indicates fallback, not an AI result.
 
-1. Sign in to Ollama and create an API key at [ollama.com/settings/keys](https://ollama.com/settings/keys).
-2. In Vercel, open the portfolio project and go to **Settings → Environment Variables**.
-3. Add these variables. Select **Production** and, if desired, **Preview**:
+The key must never be placed in HTML, JavaScript, content.json, Git, or chat messages. Keep it server-side. Existing Ollama settings are no longer used. The function validates input, limits messages and response tokens, times out after 12 seconds, and has an in-memory per-instance rate limit. On a public site, monitor quota and use provider-side limits.
 
-   ```text
-   OLLAMA_BASE_URL=https://ollama.com/api
-   OLLAMA_MODEL=PowerOllama/safegemma
-   OLLAMA_API_KEY=your-ollama-api-key
-   ```
-
-4. Save the variables and redeploy the project. Open the deployed portfolio and try “What projects has he built?”
-
-The API function calls `https://ollama.com/api/chat` with the key in an `Authorization: Bearer` header. Never place the key in `index.html`, `script.js`, or `content.json`.
-
-The assistant sends the portfolio facts and up to the last eight conversation turns on each request. It limits message size and applies a small in-memory rate limit per serverless instance. Cloud usage is metered by tokens, so longer chats use more input tokens.
-
-References: [Ollama API introduction](https://docs.ollama.com/api/introduction), [SafeGemma on Ollama](https://ollama.com/PowerOllama/safegemma), [Ollama pricing](https://ollama.com/pricing), and [Vercel environment variables](https://vercel.com/docs/environment-variables).
+Official documentation: [Gemini 3.5 Flash-Lite](https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite), [text generation](https://ai.google.dev/gemini-api/docs/generate-content/text-generation).

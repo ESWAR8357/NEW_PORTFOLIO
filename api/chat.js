@@ -1,4 +1,6 @@
 const portfolio = require("../content.json");
+const answerPortfolio = require("../chat-fallback.js");
+const DEFAULT_MODEL = "gemini-3.5-flash-lite";
 
 const WINDOW_MS = 60_000;
 const REQUESTS_PER_WINDOW = 10;
@@ -79,42 +81,12 @@ function allowRequest(ip) {
   return true;
 }
 
-function getOllamaChatUrl(baseUrl) {
-  const url = new URL(baseUrl);
-  if (!['https:', 'http:'].includes(url.protocol)) throw new Error("Unsupported Ollama URL protocol");
-  if (url.username || url.password || url.search || url.hash) throw new Error("Invalid Ollama base URL");
-
-  const isLoopback = ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname);
-  if (url.protocol !== "https:" && !isLoopback) throw new Error("Remote Ollama endpoints must use HTTPS");
-
-  const path = url.pathname.replace(/\/+$/, "");
-  if (path.endsWith("/api/chat")) {
-    url.pathname = path;
-  } else if (path.endsWith("/api")) {
-    url.pathname = `${path}/chat`;
-  } else {
-    url.pathname = `${path}/api/chat`;
-  }
-  return url.toString();
-}
-
 module.exports = async function handler(request, response) {
   response.setHeader("Cache-Control", "no-store");
 
   if (request.method !== "POST") {
     response.setHeader("Allow", "POST");
     return response.status(405).json({ error: "Use POST for chat messages." });
-  }
-
-  let ollamaUrl;
-  try {
-    if (!process.env.OLLAMA_BASE_URL) throw new Error("Missing Ollama base URL");
-    ollamaUrl = getOllamaChatUrl(process.env.OLLAMA_BASE_URL);
-  } catch {
-    return response.status(503).json({
-      code: "ai_not_configured",
-      error: "The AI assistant is not configured yet.",
-    });
   }
 
   let rawMessages;
@@ -151,50 +123,53 @@ module.exports = async function handler(request, response) {
     return response.status(429).json({ error: "Too many questions at once. Please wait a minute and try again." });
   }
 
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 25_000);
-  const headers = { "Content-Type": "application/json" };
-  if (process.env.OLLAMA_API_KEY) {
-    headers.Authorization = `Bearer ${process.env.OLLAMA_API_KEY}`;
+  const fallback = () => response.status(200).json({
+    answer: answerPortfolio(messages[messages.length - 1].content, portfolio),
+    source: "portfolio-faq",
+  });
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
+  const model = process.env.GEMINI_MODEL?.trim() || DEFAULT_MODEL;
+  // Never accept model names, endpoints, or credentials from visitor input.
+  if (!apiKey || !/^gemini-[a-z0-9.-]+$/.test(model)) return fallback();
+
+  // Gemini expects user/model roles and a separate system instruction.
+  const contents = [];
+  for (const { role, content } of messages) {
+    const mappedRole = role === "assistant" ? "model" : "user";
+    if (!contents.length && mappedRole === "model") continue;
+    const last = contents[contents.length - 1];
+    if (last?.role === mappedRole) last.parts.push({ text: content });
+    else contents.push({ role: mappedRole, parts: [{ text: content }] });
   }
-
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 12_000);
   try {
-    const upstream = await fetch(ollamaUrl, {
-      method: "POST",
-      headers,
-      body: JSON.stringify({
-        model: process.env.OLLAMA_MODEL || "PowerOllama/safegemma",
-        messages: [
-          { role: "system", content: instructions },
-          ...messages.map(({ role, content }) => ({ role, content })),
-        ],
-        stream: false,
-        options: { num_predict: 320, temperature: 0.3 },
-      }),
-      signal: controller.signal,
-    });
-
+    const upstream = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: instructions }] },
+          contents,
+          generationConfig: { maxOutputTokens: 768, temperature: 0.3, thinkingConfig: { thinkingLevel: "minimal" } },
+        }),
+        signal: controller.signal,
+      }
+    );
     if (!upstream.ok) {
-      console.error("Ollama chat API failed", upstream.status);
-      return response.status(upstream.status === 429 ? 429 : 502).json({
-        error: upstream.status === 429
-          ? "The AI service is busy. Please try again shortly."
-          : "The AI assistant could not answer just now. Please try again.",
-      });
+      console.error("Gemini chat API failed", upstream.status);
+      return fallback();
     }
-
     const result = await upstream.json();
-    const answer = result?.message?.content?.trim();
-    if (!answer) {
-      return response.status(502).json({ error: "The AI assistant returned an empty answer. Please try again." });
-    }
-    return response.status(200).json({ answer });
+    const answer = result?.candidates?.[0]?.content?.parts
+      ?.filter(part => !part.thought && typeof part.text === "string")
+      .map(part => part.text).join("").trim();
+    if (!answer) return fallback();
+    return response.status(200).json({ answer, source: "gemini" });
   } catch (error) {
-    const timedOut = error?.name === "AbortError";
-    console.error("Portfolio AI request failed", timedOut ? "timeout" : error?.name || "unknown error");
-    return response.status(timedOut ? 504 : 502).json({
-      error: timedOut ? "The AI assistant took too long to reply. Please try again." : "The AI assistant is temporarily unavailable.",
-    });
+    console.error("Gemini chat request failed", error?.name === "AbortError" ? "timeout" : error?.name || "unknown");
+    return fallback();
   } finally {
     clearTimeout(timeout);
   }

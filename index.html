@@ -56,12 +56,6 @@
       }
     </script>
     <title data-content="meta.title">Tholeti Eswar (Tholeti Durgeswara Rao) | Full Stack Developer</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
     <link rel="stylesheet" href="styles.css" />
     <noscript><style>.opening{display:none!important} body{overflow:auto!important}</style></noscript>
   </head>
@@ -72,9 +66,9 @@
       │  Curiosity is a developer superpower.                        │
       │  Open Console and try: portfolio.matrix()                     │
       ╰──────────────────────────────────────────────────────────────╯
-    -->  <body class="bg-mode-particles dark">
-    <section class="opening" id="opening" data-content-aria-label="opening.ariaLabel">
-      <div class="opening-grid" aria-hidden="true"></div>
+    -->  <body class="marvel-universe dark portfolio-ready">
+    <section class="opening is-hidden" id="opening" aria-modal="true" role="dialog" data-content-aria-label="opening.ariaLabel">
+      <div class="opening-grid" aria-hidden="true"></div><div class="opening-film" aria-hidden="true"><span>01<br><b>BUILD</b></span><span>{ }<br><b>CREATE</b></span><span>02<br><b>JAVA</b></span><span>RE<br><b>REACT</b></span><span>03<br><b>EVOLVE</b></span><span>&lt;/&gt;<br><b>CODE</b></span></div><div class="opening-light-sweep" aria-hidden="true"></div>
       <div class="opening-stage-line" aria-hidden="true"></div>
       <div class="opening-index" aria-hidden="true" data-content="opening.index">Portfolio / 2026</div>
       <div class="opening-content">
@@ -82,14 +76,14 @@
         <p class="opening-label"><span></span><span data-content="opening.label">Portfolio / 2026</span></p>
         <h1 class="opening-name" data-content-aria-label="opening.fullName">
           <span data-content="opening.firstName">Tholeti</span>
-          <span data-content="opening.lastName">Eswar</span>
+          <span data-content="opening.lastName">Durgeswara Rao</span>
         </h1>
         <div class="opening-meta">
           <p data-content="opening.role">Full Stack Developer</p>
           <p data-content="opening.description">I build thoughtful digital experiences with clean interfaces, practical code, and a sharp eye for the details that make products feel effortless.</p>
           <!--Andhralo Manchoodu
           Andharo Manchi Vaaldu
-          Lakkavaram ki Manchodu 
+          Lakkavaram ki Manchodu
           -->
         </div>
       </div>
@@ -103,13 +97,15 @@
         <div class="challenge-options" id="challengeOptions" data-content-aria-label="opening.challengeOptions"></div>
         <p class="challenge-feedback" id="challengeFeedback" data-content="opening.challengeFeedback">Choose the correct key.</p>
       </div>
+      <button class="skip-intro" type="button" id="skipIntro">Skip intro ↗</button>
       <div class="opening-decrypt" aria-hidden="true">
         <span data-content="opening.decrypting">decrypting access</span>
         <i></i><i></i><i></i>
       </div>
     </section>
     <div class="theme-background" aria-hidden="true"></div>
-    <canvas class="cursor-field" id="cursorField" aria-hidden="true"></canvas>
+    <div class="cursor-orbit" id="cursorOrbit" aria-hidden="true"></div>
+
 
     <svg class="icon-sprite" aria-hidden="true">
       <symbol id="icon-home" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10.5V20h5v-6h4v6h5v-9.5"/></symbol>
@@ -139,8 +135,8 @@
 
     <header class="top-nav glass3d" data-content-aria-label="navigation.primary">
       <a class="nav-brand" href="#home" data-content-aria-label="navigation.brandLabel">
-        <span class="brand-mark" aria-hidden="true" data-content="navigation.brandMark">TE</span>
-        <span class="brand-name"><span data-content="navigation.brandName">Tholeti Durgeswara Rao</span> <span data-content="navigation.brandRole">| Full Stack Developer</span></span>
+        <span class="brand-mark" aria-hidden="true">TE<span>VERSE</span></span>
+        <span class="brand-name">THOLETI DURGESWARA RAO<span>PORTFOLIO • 2026</span></span>
       </a>
 
       <div class="nav-actions">
@@ -154,9 +150,8 @@
           <a class="nav-pill" href="#contact" data-section="contact" data-content="navigation.items.6.label">Contact</a>
         </nav>
 
-        <button id="themeToggle" class="nav-icon" type="button" data-content-aria-label="navigation.themeToggle">
-          <svg class="icon"><use href="#icon-moon"></use></svg>
-        </button>
+        <button class="intro-play" id="playIntro" type="button" aria-label="Play cinematic intro"><span aria-hidden="true">▶</span><span class="intro-label">INTRO</span></button>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false"><span id="themeGlyph" aria-hidden="true">☀</span><span id="themeLabel">Light</span></button>
 
         <button id="menuToggle" class="nav-icon menu-toggle" type="button" data-content-aria-label="navigation.menuToggle" aria-expanded="false" aria-controls="mobileMenu">
           <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -176,40 +171,25 @@
       </nav>
     </header>
 
-    <aside class="prefs" id="themePanel" data-content-aria-label="appearance.ariaLabel">
-      <button class="theme-launcher" id="themeLauncher" type="button" data-content-aria-label="appearance.open" aria-expanded="false" aria-controls="themePanel">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <defs>
-            <linearGradient id="themeIconGradient" x1="3" y1="3" x2="21" y2="21">
-              <stop offset="0" stop-color="#a78bfa"/>
-              <stop offset=".52" stop-color="#22d3ee"/>
-              <stop offset="1" stop-color="#fb7185"/>
-            </linearGradient>
-          </defs>
-          <circle cx="12" cy="12" r="3.6"/>
-          <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/>
-        </svg>
-      </button>
-      <span class="appearance-title" data-content="appearance.title">Appearance</span>
-      <span class="palette-label" data-content="appearance.accent">Accent gradient</span>
-      <div class="swatches" data-content-aria-label="appearance.gradientThemes">
-        <button class="swatch active" type="button" data-color="#8d54ff" data-dark="#4d179a" data-gradient="linear-gradient(135deg, #8d54ff, #4d179a)" style="--swatch-gradient:linear-gradient(135deg,#8d54ff,#4d179a)" data-content-aria-label="appearance.swatches.0"></button>
-        <button class="swatch" type="button" data-color="#14b8a6" data-dark="#0f766e" data-gradient="linear-gradient(135deg, #2dd4bf, #0f766e)" style="--swatch-gradient:linear-gradient(135deg,#2dd4bf,#0f766e)" data-content-aria-label="appearance.swatches.1"></button>
-        <button class="swatch" type="button" data-color="#f97316" data-dark="#c2410c" data-gradient="linear-gradient(135deg, #fb923c, #ea580c)" style="--swatch-gradient:linear-gradient(135deg,#fb923c,#ea580c)" data-content-aria-label="appearance.swatches.2"></button>
-        <button class="swatch" type="button" data-color="#22c55e" data-dark="#15803d" data-gradient="linear-gradient(135deg, #4ade80, #15803d)" style="--swatch-gradient:linear-gradient(135deg,#4ade80,#15803d)" data-content-aria-label="appearance.swatches.3"></button>
-        <button class="swatch" type="button" data-color="#ec4899" data-dark="#9d174d" data-gradient="linear-gradient(135deg, #f472b6, #9d174d)" style="--swatch-gradient:linear-gradient(135deg,#f472b6,#9d174d)" data-content-aria-label="appearance.swatches.4"></button>
-        <button class="swatch" type="button" data-color="#0ea5e9" data-dark="#1d4ed8" data-gradient="linear-gradient(135deg, #38bdf8, #1d4ed8)" style="--swatch-gradient:linear-gradient(135deg,#38bdf8,#1d4ed8)" data-content-aria-label="appearance.swatches.5"></button>
-      </div>
-      <span class="palette-label background-label" data-content="appearance.background">Background</span>
-      <div class="background-modes" role="group" data-content-aria-label="appearance.backgroundTheme">
-        <button class="background-mode active" type="button" data-bg-mode="particles" data-content-data-label="appearance.modes.0.label" data-content-aria-label="appearance.modes.0.ariaLabel" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="8" r="1.5"/><circle cx="16.5" cy="6.5" r="1"/><circle cx="17" cy="16" r="1.5"/><circle cx="8" cy="17" r="1"/><circle cx="12" cy="12" r="2"/></svg></button>
-        <button class="background-mode" type="button" data-bg-mode="silk" data-content-data-label="appearance.modes.1.label" data-content-aria-label="appearance.modes.1.ariaLabel" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8c3-3 6 3 9 0s6 3 9 0"/><path d="M3 15c3-3 6 3 9 0s6 3 9 0"/></svg></button>
-        <button class="background-mode" type="button" data-bg-mode="rays" data-content-data-label="appearance.modes.2.label" data-content-aria-label="appearance.modes.2.ariaLabel" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3-2 8h4l-2 10"/><path d="m4 6 4 5M20 6l-4 5"/></svg></button>
-        <button class="background-mode" type="button" data-bg-mode="minimal" data-content-data-label="appearance.modes.3.label" data-content-aria-label="appearance.modes.3.ariaLabel" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/></svg></button>
-      </div>    </aside>
-
-    <main class="layout">
-      <section class="profile-panel" id="profile" data-content-aria-label="profile.ariaLabel">
+<main class="layout">
+      <div class="content">
+        <section class="section hero" id="home">
+          <div class="hero-backdrop" aria-hidden="true"><div class="hero-orbit"><i></i><i></i></div><div class="hero-embers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hero-halftone"></div><div class="hero-ghost">ESWAR</div><div class="hero-beam"></div></div>
+          <div class="hero-copy">
+            <div class="issue-label"><span>ESWAR</span><span>STUDIOS</span> <i></i> <span>ORIGIN STORY / 2026</span></div>
+            <p class="section-kicker" data-content="hero.kicker">The origin story</p>
+            <h1 class="hero-title" aria-label="Tholeti Durgeswara Rao"><span>THOLETI</span><strong>DURGESWARA</strong><strong>RAO<span class="hero-period">.</span></strong></h1>
+            <p class="hero-full-name" data-content="hero.name">Tholeti Durgeswara Rao</p>
+            <div class="role-line"><span>SOFTWARE DEVELOPER</span><span>•</span><span>B.TECH CSE</span></div>
+            <p class="hero-text" data-content="hero.description">A developer shaping portfolio sites, placement systems, and frontend products that feel fast, readable, and easy to use.</p>
+            <div class="hero-actions">
+              <a class="primary-action" href="#work"><span>EXPLORE MISSIONS</span><span aria-hidden="true">↗</span></a>
+              <a class="secondary-action" href="assets/Tholeti_Eswar_Resume.pdf" target="_blank" rel="noreferrer"><svg class="icon"><use href="#icon-file"></use></svg><span data-content="hero.resume">Resume</span></a>
+              <a class="secondary-action" href="#contact"><svg class="icon"><use href="#icon-mail"></use></svg><span data-content="hero.contact">Contact Me</span></a>
+            </div>
+            <div class="hero-caption"><span class="signal-dot"></span> AVAILABLE FOR FULL-TIME IT OPPORTUNITIES</div>
+          </div>
+          <section class="profile-panel" id="profile" data-content-aria-label="profile.ariaLabel">
         <div class="profile-inner">
           <div class="profile-glow" aria-hidden="true"></div>
 
@@ -221,12 +201,12 @@
           <div class="avatar-shell">
             <div class="avatar-ring" aria-hidden="true"></div>
             <div class="avatar">
-              <img src="assets/New_Profile.jpeg" data-content-alt="profile.imageAlt" />
+              <img src="assets/eswar-verse-portrait.png" alt="Tholeti Durgeswara Rao wearing a navy shirt" width="413" height="413" />
             </div>
-            <span class="avatar-badge" aria-hidden="true">&lt;/&gt;</span>
+            <span class="avatar-badge" aria-hidden="true">TE / 01</span>
           </div>
 
-          <p class="eyebrow" data-content="profile.role">Full Stack Developer</p>
+          <p class="eyebrow" data-content="profile.role">Full Stack Developer</p><span class="portrait-disclosure">ORIGINAL PORTRAIT • EARTH-2026</span>
           <h1 class="profile-name" data-content="profile.name">Tholeti Durgeswara Rao</h1>
           <p class="intro" data-content="profile.intro">I build responsive web experiences and MERN applications with practical UI, clean structure, and a focus on real user flows.</p>
 
@@ -254,18 +234,9 @@
             <span class="inspect-hint-reveal"><span data-content="profile.inspectReveal">Open Console with F12 and follow the clue.</span></span>
           </div>        </div>
       </section>
-
-      <div class="content">
-        <section class="section hero" id="home">
-          <p class="section-kicker" data-content="hero.kicker">Hello, I am</p>
-          <h2 data-content="hero.name">Tholeti Durgeswara Rao</h2>
-          <p data-content="hero.description">A developer shaping portfolio sites, placement systems, and frontend products that feel fast, readable, and easy to use.</p>
-          <div class="hero-actions">
-            <a class="primary-action" href="#work"><svg class="icon"><use href="#icon-folder"></use></svg><span data-content="hero.viewWork">View Work</span></a>
-            <a class="secondary-action" href="assets/Tholeti_Eswar_Resume.pdf" target="_blank" rel="noreferrer"><svg class="icon"><use href="#icon-file"></use></svg><span data-content="hero.resume">Resume</span></a>
-            <a class="secondary-action" href="#contact"><svg class="icon"><use href="#icon-mail"></use></svg><span data-content="hero.contact">Contact Me</span></a>
-          </div>
+          <div class="hero-filmstrip" aria-hidden="true"><span>01 / EARTH-2026</span><span>— A DEVELOPER UNIVERSE —</span><span>SCROLL TO EXPLORE ↓</span></div>
         </section>
+        <div class="hero-stats" aria-label="Portfolio highlights"><div><small>ORIGIN</small><strong>2026</strong><span>B.Tech CSE graduate</span></div><div><small>ACADEMIC RECORD</small><strong>8.23<span>/10</span></strong><span>Final CGPA</span></div><div><small>MISSIONS</small><strong>09</strong><span>Selected projects</span></div><div><small>POWER-UP</small><strong>11</strong><span>Verified Credly badges</span></div></div>
 
         <section class="section education-section" id="education" aria-labelledby="educationTitle">
           <div class="section-head">
@@ -440,11 +411,16 @@
         <section class="section projects-section" id="work">
           <div class="section-head">
             <p class="section-kicker" data-content="projects.kicker">Selected work</p>
-            <h2 data-content="projects.title">Projects</h2>
+            <h2 data-content="projects.title">Projects</h2><p>Explore the software I have built across web, AI, games and enterprise tools.</p>
           </div>
 
-          <article class="project-card">
-            <div>
+          <article class="project-card mission-1">
+            <button class="project-preview" type="button" aria-label="Enlarge React Studio preview" data-preview-label="Live screenshot" data-preview-title="React Studio">
+                <span class="preview-frame" aria-hidden="true"><span class="frame-dots"><i></i><i></i><i></i></span><span>MISSION / 01</span><span>Live screenshot</span></span>
+                <img src="assets/projects/react-studio.webp" alt="Project screenshot: React Studio" loading="lazy" decoding="async" width="1280" height="800" />
+                <span class="preview-enlarge" aria-hidden="true"><svg class="icon"><use href="#icon-external"></use></svg> View preview</span>
+              </button>
+            <div class="mission-copy">
               <p class="project-type" data-content="projects.items.0.type">AI · REACT · OLLAMA</p>
               <h3 data-content="projects.items.0.title">React Studio</h3>
               <p data-content="projects.items.0.description">An AI-powered React website builder that uses Ollama to generate React source files, preview the result, and download a ready-to-run Vite project.</p>
@@ -455,11 +431,16 @@
             </div>
           </article>
 
-          <article class="project-card">
-            <div>
+          <article class="project-card mission-2">
+            <button class="project-preview" type="button" aria-label="Enlarge Placement Preparation Portal preview" data-preview-label="Live screenshot" data-preview-title="Placement Preparation Portal">
+                <span class="preview-frame" aria-hidden="true"><span class="frame-dots"><i></i><i></i><i></i></span><span>MISSION / 02</span><span>Live screenshot</span></span>
+                <img src="assets/projects/placement-portal.webp" alt="Project screenshot: Placement Preparation Portal" loading="lazy" decoding="async" width="1280" height="800" />
+                <span class="preview-enlarge" aria-hidden="true"><svg class="icon"><use href="#icon-external"></use></svg> View preview</span>
+              </button>
+            <div class="mission-copy">
               <p class="project-type" data-content="projects.items.1.type">MERN</p>
-              <h3 data-content="projects.items.1.title">Placement_Portal</h3>
-              <p data-content="projects.items.1.description">A full-stack placement management platform designed to connect students, recruiters, and administrators through a structured hiring workflow. It focuses on posting opportunities, tracking applications, and keeping placement data organized in one place.</p>
+              <h3 data-content="projects.items.1.title">Placement Preparation Portal</h3>
+              <p data-content="projects.items.1.description">A MERN placement preparation workspace for students with timed aptitude practice, technical MCQs, coding assessments, interview preparation and performance tracking.</p>
             </div>
             <div class="project-links">
               <a href="https://placement-portal-eswar.vercel.app/" target="_blank" rel="noreferrer"><svg class="icon"><use href="#icon-external"></use></svg><span data-content="projects.live">Live</span></a>
@@ -467,8 +448,13 @@
             </div>
           </article>
 
-          <article class="project-card">
-            <div>
+          <article class="project-card mission-3">
+            <button class="project-preview" type="button" aria-label="Enlarge 15 Projects using React preview" data-preview-label="Live screenshot" data-preview-title="15 Projects using React">
+                <span class="preview-frame" aria-hidden="true"><span class="frame-dots"><i></i><i></i><i></i></span><span>MISSION / 03</span><span>Live screenshot</span></span>
+                <img src="assets/projects/react-projects.webp" alt="Project screenshot: 15 Projects using React" loading="lazy" decoding="async" width="1280" height="800" />
+                <span class="preview-enlarge" aria-hidden="true"><svg class="icon"><use href="#icon-external"></use></svg> View preview</span>
+              </button>
+            <div class="mission-copy">
               <p class="project-type" data-content="projects.items.2.type">REACT</p>
               <h3 data-content="projects.items.2.title">15 Projects using React</h3>
               <p data-content="projects.items.2.description">15 Projects using REACT useful for improve knowledge on REACT.</p>
@@ -479,8 +465,13 @@
             </div>
           </article>
 
-          <article class="project-card">
-            <div>
+          <article class="project-card mission-4">
+            <button class="project-preview" type="button" aria-label="Enlarge E-Learn Platform preview" data-preview-label="Live screenshot" data-preview-title="E-Learn Platform">
+                <span class="preview-frame" aria-hidden="true"><span class="frame-dots"><i></i><i></i><i></i></span><span>MISSION / 04</span><span>Live screenshot</span></span>
+                <img src="assets/projects/e-learn.webp" alt="Project screenshot: E-Learn Platform" loading="lazy" decoding="async" width="1280" height="800" />
+                <span class="preview-enlarge" aria-hidden="true"><svg class="icon"><use href="#icon-external"></use></svg> View preview</span>
+              </button>
+            <div class="mission-copy">
               <p class="project-type" data-content="projects.items.3.type">Frontend</p>
               <h3 data-content="projects.items.3.title">E-Learn Platform</h3>
               <p data-content="projects.items.3.description">A full-stack placement management platform designed to Learn different Technologies</p>
@@ -491,8 +482,13 @@
             </div>
           </article>
 
-          <article class="project-card">
-            <div>
+          <article class="project-card mission-5">
+            <button class="project-preview" type="button" aria-label="Enlarge Tholeti Durgeswara Rao portfolio preview" data-preview-label="Redesign preview" data-preview-title="Tholeti Durgeswara Rao portfolio">
+                <span class="preview-frame" aria-hidden="true"><span class="frame-dots"><i></i><i></i><i></i></span><span>MISSION / 05</span><span>Redesign preview</span></span>
+                <img src="assets/projects/portfolio.webp" alt="Project screenshot: Tholeti Durgeswara Rao portfolio" loading="lazy" decoding="async" width="1280" height="800" />
+                <span class="preview-enlarge" aria-hidden="true"><svg class="icon"><use href="#icon-external"></use></svg> View preview</span>
+              </button>
+            <div class="mission-copy">
               <p class="project-type" data-content="projects.items.4.type">Frontend Tech</p>
               <h3 data-content="projects.items.4.title">Portfolio</h3>
               <p data-content="projects.items.4.description">A personal portfolio experience built to present projects, developer identity, and contact channels with a clean visual style and responsive frontend interactions.</p>
@@ -502,8 +498,13 @@
               <a href="https://github.com/ESWAR8357/NEW_PORTFOLIO" target="_blank" rel="noreferrer"><svg class="icon"><use href="#icon-github"></use></svg><span data-content="projects.github">GitHub</span></a>
             </div>
           </article>
-          <article class="project-card">
-            <div>
+          <article class="project-card mission-6">
+            <button class="project-preview" type="button" aria-label="Enlarge Balakrishna Runner: Hyderabad Rush preview" data-preview-label="Live screenshot" data-preview-title="Balakrishna Runner: Hyderabad Rush">
+                <span class="preview-frame" aria-hidden="true"><span class="frame-dots"><i></i><i></i><i></i></span><span>MISSION / 06</span><span>Live screenshot</span></span>
+                <img src="assets/projects/hyderabad-rush.webp" alt="Project screenshot: Balakrishna Runner: Hyderabad Rush" loading="lazy" decoding="async" width="1280" height="800" />
+                <span class="preview-enlarge" aria-hidden="true"><svg class="icon"><use href="#icon-external"></use></svg> View preview</span>
+              </button>
+            <div class="mission-copy">
               <p class="project-type" data-content="projects.items.5.type">REACT · THREE.JS</p>
               <h3 data-content="projects.items.5.title">Balakrishna Runner – Hyderabad Rush</h3>
               <p data-content="projects.items.5.description">A high-octane 3D endless runner set across Hyderabad, featuring Balakrishna dashing through the city’s iconic streets, flyovers, and landmarks.</p>
@@ -513,8 +514,13 @@
               <a href="https://github.com/ESWAR8357/Runner_Game_in_HYD" target="_blank" rel="noreferrer"><svg class="icon"><use href="#icon-github"></use></svg><span data-content="projects.github">GitHub</span></a>
             </div>
           </article>
-          <article class="project-card">
-            <div>
+          <article class="project-card mission-7">
+            <button class="project-preview" type="button" aria-label="Enlarge Fresh Prawns Online preview" data-preview-label="Live screenshot" data-preview-title="Fresh Prawns Online">
+                <span class="preview-frame" aria-hidden="true"><span class="frame-dots"><i></i><i></i><i></i></span><span>MISSION / 07</span><span>Live screenshot</span></span>
+                <img src="assets/projects/fresh-prawns.webp" alt="Project screenshot: Fresh Prawns Online" loading="lazy" decoding="async" width="1280" height="800" />
+                <span class="preview-enlarge" aria-hidden="true"><svg class="icon"><use href="#icon-external"></use></svg> View preview</span>
+              </button>
+            <div class="mission-copy">
               <p class="project-type" data-content="projects.items.6.type">REACT · NODE.JS · MONGODB</p>
               <h3 data-content="projects.items.6.title">Fresh Prawns Online</h3>
               <p data-content="projects.items.6.description">A full-stack storefront and owner dashboard for a Hyderabad prawn shop, with a product catalogue, live pricing and stock, customer accounts, checkout, order tracking, and pay-on-delivery workflows.</p>
@@ -524,19 +530,29 @@
               <a href="https://github.com/ESWAR8357/FreshPrawnsOnline" target="_blank" rel="noreferrer"><svg class="icon"><use href="#icon-github"></use></svg><span data-content="projects.github">GitHub</span></a>
             </div>
           </article>
-          <article class="project-card">
-            <div>
+          <article class="project-card mission-8">
+            <button class="project-preview" type="button" aria-label="Enlarge SkillBridge AI preview" data-preview-label="Live screenshot" data-preview-title="SkillBridge AI">
+                <span class="preview-frame" aria-hidden="true"><span class="frame-dots"><i></i><i></i><i></i></span><span>MISSION / 08</span><span>Live screenshot</span></span>
+                <img src="assets/projects/skillbridge-ai.webp" alt="Project screenshot: SkillBridge AI" loading="lazy" decoding="async" width="1280" height="800" />
+                <span class="preview-enlarge" aria-hidden="true"><svg class="icon"><use href="#icon-external"></use></svg> View preview</span>
+              </button>
+            <div class="mission-copy">
               <p class="project-type" data-content="projects.items.7.type">REACT · TYPESCRIPT · NODE.JS · FIREBASE · MONGODB</p>
               <h3 data-content="projects.items.7.title">SkillBridge AI</h3>
-              <p data-content="projects.items.7.description">A full-stack career preparation workspace built with Codex, featuring interview practice, local resume analysis, skill-gap assessments, and learning roadmaps. Google sign-in and revision-checked MongoDB progress keep each account private and synchronized across devices. Deployed on Vercel with transparent rubric-based feedback.</p>
+              <p data-content="projects.items.7.description">A career preparation workspace built with Codex for interview practice, résumé analysis, skill assessments and learning roadmaps. The current release is designed for authenticated accounts and server-saved progress across devices.</p><p class="project-preview-note"><a href="https://skillbridge-ai-career.lightsheep5.chatgpt.site/" target="_blank" rel="noreferrer">Original v1 demo</a></p>
             </div>
             <div class="project-links">
-              <a href="https://skillbridge-ai-ten-liart.vercel.app/" target="_blank" rel="noreferrer"><svg class="icon"><use href="#icon-external"></use></svg><span data-content="projects.live">Live</span></a>
+              <a href="https://skillbridge-ai-eswar.vercel.app/" target="_blank" rel="noreferrer"><svg class="icon"><use href="#icon-external"></use></svg><span data-content="projects.live">Live</span></a>
               <a href="https://github.com/ESWAR8357/skillbridge-ai" target="_blank" rel="noreferrer"><svg class="icon"><use href="#icon-github"></use></svg><span data-content="projects.github">GitHub</span></a>
             </div>
           </article>
-          <article class="project-card">
-            <div>
+          <article class="project-card mission-9">
+            <button class="project-preview" type="button" aria-label="Enlarge Event Digital Certificate Management System preview" data-preview-label="Live screenshot" data-preview-title="Event Digital Certificate Management System">
+                <span class="preview-frame" aria-hidden="true"><span class="frame-dots"><i></i><i></i><i></i></span><span>MISSION / 09</span><span>Live screenshot</span></span>
+                <img src="assets/projects/edcms.webp" alt="Project screenshot: Event Digital Certificate Management System" loading="lazy" decoding="async" width="1280" height="800" />
+                <span class="preview-enlarge" aria-hidden="true"><svg class="icon"><use href="#icon-external"></use></svg> View preview</span>
+              </button>
+            <div class="mission-copy">
               <p class="project-type" data-content="projects.items.8.type">JAVA · PDFBOX · ZXING · VERCEL</p>
               <h3 data-content="projects.items.8.title">Event Digital Certificate Management System</h3>
               <p data-content="projects.items.8.description">A Java portal for issuing event certificates. Admins can upload a participant CSV or enter names manually, then download PDFs individually or as a ZIP. Visitors can verify a certificate by entering its code or scanning the QR printed on it.</p>
@@ -804,66 +820,66 @@
             <div class="skills-stage">
               <div class="skills-track">
                 <a class="skill-card" href="https://dev.java/learn/" target="_blank" rel="noreferrer" style="--skill-color:#f89820">
-                  <div class="skill-logo"><span data-content="skills.items.0.short">JAVA</span><img src="https://skillicons.dev/icons?i=java" alt="" loading="lazy"></div>
+                  <div class="skill-logo"><span data-content="skills.items.0.short">JAVA</span><img src="assets/skills/java.svg" width="48" height="48" alt="" loading="lazy"></div>
                   <h3 data-content="skills.items.0.name">Java</h3>
                 </a>
                 <a class="skill-card" href="https://www.kernel.org/" target="_blank" rel="noreferrer" style="--skill-color:#fcc624">
-                  <div class="skill-logo"><span data-content="skills.items.1.short">LINUX</span><img src="https://skillicons.dev/icons?i=linux" alt="" loading="lazy"></div>
+                  <div class="skill-logo"><span data-content="skills.items.1.short">LINUX</span><img src="assets/skills/linux.svg" width="48" height="48" alt="" loading="lazy"></div>
                   <h3 data-content="skills.items.1.name">Linux</h3>
                 </a>                <a class="skill-card" href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noreferrer" style="--skill-color:#e34f26">
-                  <div class="skill-logo"><span data-content="skills.items.2.short">HTML</span><img src="https://skillicons.dev/icons?i=html" alt="" loading="lazy"></div>
+                  <div class="skill-logo"><span data-content="skills.items.2.short">HTML</span><img src="assets/skills/html.svg" width="48" height="48" alt="" loading="lazy"></div>
                   <h3 data-content="skills.items.2.name">HTML5</h3>
                 </a>
                 <a class="skill-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank" rel="noreferrer" style="--skill-color:#1572b6">
-                  <div class="skill-logo"><span data-content="skills.items.3.short">CSS</span><img src="https://skillicons.dev/icons?i=css" alt="" loading="lazy"></div>
+                  <div class="skill-logo"><span data-content="skills.items.3.short">CSS</span><img src="assets/skills/css.svg" width="48" height="48" alt="" loading="lazy"></div>
                   <h3 data-content="skills.items.3.name">CSS3</h3>
                 </a>
                 <a class="skill-card" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noreferrer" style="--skill-color:#f7df1e">
-                  <div class="skill-logo"><span data-content="skills.items.4.short">JS</span><img src="https://skillicons.dev/icons?i=js" alt="" loading="lazy"></div>
+                  <div class="skill-logo"><span data-content="skills.items.4.short">JS</span><img src="assets/skills/js.svg" width="48" height="48" alt="" loading="lazy"></div>
                   <h3 data-content="skills.items.4.name">JavaScript</h3>
                 </a>
                 <a class="skill-card" href="https://react.dev/" target="_blank" rel="noreferrer" style="--skill-color:#61dafb">
-                  <div class="skill-logo"><span data-content="skills.items.5.short">RE</span><img src="https://skillicons.dev/icons?i=react" alt="" loading="lazy"></div>
+                  <div class="skill-logo"><span data-content="skills.items.5.short">RE</span><img src="assets/skills/react.svg" width="48" height="48" alt="" loading="lazy"></div>
                   <h3 data-content="skills.items.5.name">React</h3>
                 </a>
                 <a class="skill-card" href="https://nodejs.org/" target="_blank" rel="noreferrer" style="--skill-color:#5fa04e">
-                  <div class="skill-logo"><span data-content="skills.items.6.short">NO</span><img src="https://skillicons.dev/icons?i=nodejs" alt="" loading="lazy"></div>
+                  <div class="skill-logo"><span data-content="skills.items.6.short">NO</span><img src="assets/skills/nodejs.svg" width="48" height="48" alt="" loading="lazy"></div>
                   <h3 data-content="skills.items.6.name">Node.js</h3>
                 </a>
                 <a class="skill-card" href="https://expressjs.com/" target="_blank" rel="noreferrer" style="--skill-color:#eeeeee">
-                  <div class="skill-logo"><span data-content="skills.items.7.short">EX</span><img src="https://skillicons.dev/icons?i=express&theme=dark" alt="" loading="lazy"></div>
+                  <div class="skill-logo"><span data-content="skills.items.7.short">EX</span><img src="assets/skills/express.svg" width="48" height="48" alt="" loading="lazy"></div>
                   <h3 data-content="skills.items.7.name">Express</h3>
                 </a>
                 <a class="skill-card" href="https://www.mongodb.com/docs/" target="_blank" rel="noreferrer" style="--skill-color:#47a248">
-                  <div class="skill-logo"><span data-content="skills.items.8.short">DB</span><img src="https://skillicons.dev/icons?i=mongodb" alt="" loading="lazy"></div>
+                  <div class="skill-logo"><span data-content="skills.items.8.short">DB</span><img src="assets/skills/mongodb.svg" width="48" height="48" alt="" loading="lazy"></div>
                   <h3 data-content="skills.items.8.name">MongoDB</h3>
                 </a>
                 <a class="skill-card" href="https://git-scm.com/doc" target="_blank" rel="noreferrer" style="--skill-color:#f05032">
-                  <div class="skill-logo"><span data-content="skills.items.9.short">GIT</span><img src="https://skillicons.dev/icons?i=git" alt="" loading="lazy"></div>
+                  <div class="skill-logo"><span data-content="skills.items.9.short">GIT</span><img src="assets/skills/git.svg" width="48" height="48" alt="" loading="lazy"></div>
                   <h3 data-content="skills.items.9.name">Git</h3>
                 </a>
                 <a class="skill-card" href="https://github.com/" target="_blank" rel="noreferrer" style="--skill-color:#f5f5f5">
-                  <div class="skill-logo"><span data-content="skills.items.10.short">GH</span><img src="https://skillicons.dev/icons?i=github&theme=dark" alt="" loading="lazy"></div>
+                  <div class="skill-logo"><span data-content="skills.items.10.short">GH</span><img src="assets/skills/github.svg" width="48" height="48" alt="" loading="lazy"></div>
                   <h3 data-content="skills.items.10.name">GitHub</h3>
                 </a>
                 <a class="skill-card" href="https://vercel.com/docs" target="_blank" rel="noreferrer" style="--skill-color:#ffffff">
-                  <div class="skill-logo"><span data-content="skills.items.11.short">V</span><img src="https://skillicons.dev/icons?i=vercel&theme=dark" alt="" loading="lazy"></div>
+                  <div class="skill-logo"><span data-content="skills.items.11.short">V</span><img src="assets/skills/vercel.svg" width="48" height="48" alt="" loading="lazy"></div>
                   <h3 data-content="skills.items.11.name">Vercel</h3>
                 </a>
                 <a class="skill-card" href="https://docs.netlify.com/" target="_blank" rel="noreferrer" style="--skill-color:#00c7b7">
-                  <div class="skill-logo"><span data-content="skills.items.12.short">NE</span><img src="https://skillicons.dev/icons?i=netlify" alt="" loading="lazy"></div>
+                  <div class="skill-logo"><span data-content="skills.items.12.short">NE</span><img src="assets/skills/netlify.svg" width="48" height="48" alt="" loading="lazy"></div>
                   <h3 data-content="skills.items.12.name">Netlify</h3>
                 </a>
                 <a class="skill-card" href="https://docs.npmjs.com/" target="_blank" rel="noreferrer" style="--skill-color:#cb3837">
-                  <div class="skill-logo"><span data-content="skills.items.13.short">NPM</span><img src="https://skillicons.dev/icons?i=npm" alt="" loading="lazy"></div>
+                  <div class="skill-logo"><span data-content="skills.items.13.short">NPM</span><img src="assets/skills/npm.svg" width="48" height="48" alt="" loading="lazy"></div>
                   <h3 data-content="skills.items.13.name">npm</h3>
                 </a>
                 <a class="skill-card" href="https://code.visualstudio.com/docs" target="_blank" rel="noreferrer" style="--skill-color:#007acc">
-                  <div class="skill-logo"><span data-content="skills.items.14.short">VS</span><img src="https://skillicons.dev/icons?i=vscode" alt="" loading="lazy"></div>
+                  <div class="skill-logo"><span data-content="skills.items.14.short">VS</span><img src="assets/skills/vscode.svg" width="48" height="48" alt="" loading="lazy"></div>
                   <h3 data-content="skills.items.14.name">VS Code</h3>
                 </a>
                 <a class="skill-card" href="https://learning.postman.com/docs/" target="_blank" rel="noreferrer" style="--skill-color:#ff6c37">
-                  <div class="skill-logo"><span data-content="skills.items.15.short">API</span><img src="https://skillicons.dev/icons?i=postman" alt="" loading="lazy"></div>
+                  <div class="skill-logo"><span data-content="skills.items.15.short">API</span><img src="assets/skills/postman.svg" width="48" height="48" alt="" loading="lazy"></div>
                   <h3 data-content="skills.items.15.name">Postman</h3>
                 </a>
               </div>
@@ -970,6 +986,12 @@
       </div>
     </main>
 
+    <dialog id="projectPreviewDialog" class="project-preview-dialog" aria-labelledby="projectPreviewTitle">
+      <div class="preview-dialog-header"><div><p id="projectPreviewMeta" class="section-kicker">Project preview</p><h2 id="projectPreviewTitle"></h2></div><button type="button" id="projectPreviewClose" class="preview-close" aria-label="Close preview">×</button></div>
+      <div class="preview-dialog-image"><img id="projectPreviewImage" alt="" /></div>
+      <div class="preview-dialog-footer"><p>Captured project screenshot. Explore the project using the link.</p><a id="projectPreviewLive" class="primary-action" href="#" target="_blank" rel="noopener noreferrer">Open project <svg class="icon"><use href="#icon-external"></use></svg></a></div>
+    </dialog>
+
     <button id="backTop" class="back-top icon-only" type="button" data-content-aria-label="interface.backToTop" data-content-data-tooltip="interface.topTooltip">
       <svg class="icon"><use href="#icon-arrow-up"></use></svg>
       <span class="back-top-emoji" aria-hidden="true">&#129322;</span>
@@ -978,7 +1000,7 @@
     <section class="portfolio-chat" id="portfolioChat" aria-label="Portfolio assistant">
       <div class="chat-panel" id="chatPanel" aria-labelledby="chatTitle" hidden>
         <header class="chat-header">
-          <div><span class="chat-status-dot" aria-hidden="true"></span><div><h2 id="chatTitle">Ask Eswar</h2><p>Ollama portfolio assistant</p></div></div>
+          <div><span class="chat-status-dot" aria-hidden="true"></span><div><h2 id="chatTitle">Ask Eswar</h2><p>Portfolio assistant</p></div></div>
           <button class="chat-close" id="chatClose" type="button" aria-label="Close chat">&times;</button>
         </header>
         <div class="chat-messages" id="chatMessages" role="log" aria-live="polite" aria-relevant="additions"></div>
@@ -993,10 +1015,10 @@
           <input id="chatInput" name="message" type="text" maxlength="240" placeholder="Ask about projects, skills..." autocomplete="off" required />
           <button type="submit" aria-label="Send message"><span aria-hidden="true">&#8593;</span></button>
         </form>
-        <p class="chat-footnote">Questions are sent to Ollama Cloud for answers based on this portfolio. Don’t share private details.</p>
+        <p class="chat-footnote">Questions may be sent to Gemini for portfolio answers. If Gemini is unavailable, the local portfolio FAQ is used. Don’t share private details.</p>
       </div>
-      <button class="chat-launcher" id="chatLauncher" type="button" aria-expanded="false" aria-controls="chatPanel">
-        <span class="chat-launcher-icon" aria-hidden="true">&#10022;</span><span>Ask me</span>
+      <button class="chat-launcher" id="chatLauncher" type="button" aria-label="Ask Eswar" aria-expanded="false" aria-controls="chatPanel">
+        <span class="chat-launcher-icon" aria-hidden="true">&#10022;</span><span>ASK ESWAR</span>
       </button>
     </section>
 
@@ -1025,6 +1047,7 @@
     </div>
 
     <script src="content.js"></script>
+    <script src="chat-fallback.js"></script>
     <script src="script.js"></script>
   </body>
 </html>
