@@ -34,19 +34,11 @@ async function loadPortfolioContent() {
   });
 
   window.portfolioContent = content;
-  document.getElementById("openingEnter")?.removeAttribute("disabled");
   document.dispatchEvent(new Event("portfolio:content-ready"));
   return content;
 }
 
 window.portfolioContentReady = loadPortfolioContent().catch((error) => {
   console.error("Portfolio content failed to load:", error);
-  const feedback = document.getElementById("challengeFeedback");
-  const challenge = document.getElementById("decryptChallenge");
-  if (feedback && challenge) {
-    feedback.textContent = "Unable to load portfolio content. Please refresh and try again.";
-    challenge.hidden = false;
-    document.getElementById("opening")?.classList.add("challenge-active");
-  }
   return null;
 });

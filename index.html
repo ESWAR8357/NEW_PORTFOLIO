@@ -67,7 +67,7 @@
       │  Open Console and try: portfolio.matrix()                     │
       ╰──────────────────────────────────────────────────────────────╯
     -->  <body class="marvel-universe dark portfolio-ready">
-    <section class="opening is-hidden" id="opening" aria-modal="true" role="dialog" data-content-aria-label="opening.ariaLabel">
+    <section class="opening is-hidden" id="opening" aria-hidden="true" aria-modal="true" role="dialog" tabindex="-1" data-content-aria-label="opening.ariaLabel">
       <div class="opening-grid" aria-hidden="true"></div><div class="opening-film" aria-hidden="true"><span>01<br><b>BUILD</b></span><span>{ }<br><b>CREATE</b></span><span>02<br><b>JAVA</b></span><span>RE<br><b>REACT</b></span><span>03<br><b>EVOLVE</b></span><span>&lt;/&gt;<br><b>CODE</b></span></div><div class="opening-light-sweep" aria-hidden="true"></div>
       <div class="opening-stage-line" aria-hidden="true"></div>
       <div class="opening-index" aria-hidden="true" data-content="opening.index">Portfolio / 2026</div>
@@ -87,19 +87,20 @@
           -->
         </div>
       </div>
-      <button class="opening-enter" id="openingEnter" type="button" data-content-aria-label="opening.enterLabel" disabled>
-        <span data-content="opening.enter">decrypt portfolio</span>
-        <span aria-hidden="true">&#9166;</span>
-      </button>
-      <div class="opening-challenge" id="decryptChallenge" aria-live="polite" hidden>
-        <p class="challenge-eyebrow" data-content="opening.challengeEyebrow">Random decrypt challenge</p>
-        <p class="challenge-prompt" id="challengePrompt" data-content="opening.challengePrompt">Solve the key to enter</p>
-        <div class="challenge-options" id="challengeOptions" data-content-aria-label="opening.challengeOptions"></div>
-        <p class="challenge-feedback" id="challengeFeedback" data-content="opening.challengeFeedback">Choose the correct key.</p>
+      <div class="opening-invitation" aria-hidden="true">
+        <div class="opening-stickers">
+          <svg viewBox="0 0 64 64"><use href="#sticker-spider"></use></svg>
+          <svg viewBox="0 0 64 64"><use href="#sticker-shield"></use></svg>
+          <svg viewBox="0 0 64 64"><use href="#sticker-iron"></use></svg>
+          <svg viewBox="0 0 64 64"><use href="#sticker-hulk"></use></svg>
+          <svg viewBox="0 0 64 64"><use href="#sticker-hammer"></use></svg>
+        </div>
+        <p class="opening-unlock-label" data-content="opening.enter">Unlock the Universe</p>
+        <div class="opening-countdown"><span></span></div>
       </div>
       <button class="skip-intro" type="button" id="skipIntro">Skip intro ↗</button>
       <div class="opening-decrypt" aria-hidden="true">
-        <span data-content="opening.decrypting">decrypting access</span>
+        <span data-content="opening.decrypting">Initializing universe</span>
         <i></i><i></i><i></i>
       </div>
     </section>

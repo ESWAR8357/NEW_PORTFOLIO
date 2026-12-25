@@ -447,3 +447,30 @@ body.light .profile-inspect-hint .inspect-hint-badge span{color:#a46a21}
 @media(max-width:800px){.chapter-kicker-row{min-height:32px;margin-bottom:5px}.micro-sticker{width:35px;height:35px;flex-basis:35px}}
 @media(prefers-reduced-motion:reduce){.micro-sticker{animation:none!important}}
 @media(max-width:480px){.contact-card-static .contact-status{flex-basis:100%;padding-left:37px;line-height:1.2}.contact-card-static>div{min-width:0;flex:1 1 65px}}
+
+/* A short, self-closing opening sequence. No puzzle or mandatory click. */
+.opening{height:100dvh;overflow:auto;overscroll-behavior:contain;padding:52px 20px 42px;transition:opacity .32s ease,transform .32s ease}
+.opening.is-leaving{opacity:0;transform:scale(1.02)}
+.opening-content{min-width:0;flex-shrink:0}
+.opening-invitation{display:grid;justify-items:center;gap:9px;margin-top:24px;flex-shrink:0;max-width:100%}
+.opening-stickers{display:flex;align-items:center;justify-content:center;gap:12px}
+.opening-stickers svg{width:43px;height:43px;flex-shrink:0;opacity:.96;filter:drop-shadow(0 3px 4px #0002);transform:rotate(-7deg)}
+.opening-stickers svg:nth-child(even){transform:rotate(9deg)}
+.opening-unlock-label{font:700 13px var(--mono);letter-spacing:.17em;text-transform:uppercase;color:#ffdb9c}
+.opening-countdown{width:min(235px,60vw);height:3px;background:#c3918d35;border-radius:5px;overflow:hidden}
+.opening-countdown span{display:block;background:linear-gradient(90deg,#ad6174,#f1c284);height:100%;transform-origin:left;transform:scaleX(0)}
+.opening:not(.is-hidden) .opening-countdown span{animation:intro-count 3s linear both}
+@keyframes intro-count{to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:no-preference){
+ .opening:not(.is-hidden) .opening-stickers svg{animation:opening-sticker-pop .55s cubic-bezier(.16,.8,.25,1) backwards}
+ .opening:not(.is-hidden) .opening-stickers svg:nth-child(2){animation-delay:.09s}
+ .opening:not(.is-hidden) .opening-stickers svg:nth-child(3){animation-delay:.16s}
+ .opening:not(.is-hidden) .opening-stickers svg:nth-child(4){animation-delay:.23s}
+ .opening:not(.is-hidden) .opening-stickers svg:nth-child(5){animation-delay:.3s}
+ @keyframes opening-sticker-pop{from{transform:translateY(9px) scale(.75);opacity:0}}
+}
+.opening-active .hero-copy>*,.opening-active .profile-panel,.opening-active .hero-orbit i,.opening-active .hero-embers i{animation-play-state:paused}
+body.light .opening-unlock-label{color:#825128}body.light .opening-countdown{background:#e3d2d5}
+@media(max-width:480px){.opening{padding:52px 12px 38px}.opening-invitation{margin-top:16px;gap:8px}.opening-stickers{gap:8px}.opening-stickers svg{width:33px;height:33px}.opening-unlock-label{font-size:11px;letter-spacing:.12em}.opening-content{max-width:100%}.opening-name{font-size:clamp(52px,16.5vw,104px)}}
+@media(max-height:600px){.opening{justify-content:center;padding:42px 12px 35px}.opening-name{font-size:clamp(45px,12vh,90px)}.opening-invitation{margin-top:10px}.opening-stickers svg{width:32px;height:32px}.opening-meta p:last-child{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.opening:not(.is-hidden) .opening-countdown span{animation:intro-count 1.1s linear both!important}}

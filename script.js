@@ -5,125 +5,61 @@ const backTop = document.getElementById("backTop");
 const navLinks = [...document.querySelectorAll(".nav-pill")];
 const sections = [...document.querySelectorAll("section[id]")];
 const opening = document.getElementById("opening");
-const openingEnter = document.getElementById("openingEnter");
-const decryptChallenge = document.getElementById("decryptChallenge");
-const challengePrompt = document.getElementById("challengePrompt");
-const challengeOptions = document.getElementById("challengeOptions");
-const challengeFeedback = document.getElementById("challengeFeedback");
-let challengeAnswer = null;
-let challengeStarted = false;
-let challengeWaitingForContent = false;
+const playIntro = document.getElementById("playIntro");
+const skipIntro = document.getElementById("skipIntro");
+let introTimer = 0;
+let exitTimer = 0;
+let returnIntroFocus = null;
+const blockedSiblings = [];
+const introMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
 body.classList.add("portfolio-ready");
 
 function enterPortfolio() {
-  if (!opening || opening.classList.contains("is-leaving")) return;
-  scrollTo({ top: 0, left: 0, behavior: "instant" });
+  if (!opening || opening.classList.contains("is-hidden") || opening.classList.contains("is-leaving")) return;
+  clearTimeout(introTimer);
   opening.classList.add("is-leaving");
-  setTimeout(() => {
+  exitTimer = setTimeout(() => {
     opening.classList.add("is-hidden");
     opening.classList.remove("is-leaving");
     opening.setAttribute("aria-hidden","true");
     body.classList.remove("opening-active");
     body.classList.add("portfolio-ready");
+    while (blockedSiblings.length) blockedSiblings.pop().inert = false;
     document.dispatchEvent(new Event("portfolio:ready"));
-    scrollTo({ top: 0, left: 0, behavior: "instant" });
-  }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 620);
+    if (returnIntroFocus?.isConnected) returnIntroFocus.focus({preventScroll:true});
+    else document.querySelector(".nav-brand")?.focus({preventScroll:true});
+    returnIntroFocus = null;
+  }, introMotion.matches ? 0 : 340);
 }
 
-function shuffleItems(items) {
-  return items
-    .map((item) => ({ item, sort: Math.random() }))
-    .sort((a, b) => a.sort - b.sort)
-    .map(({ item }) => item);
-}
-
-function buildDecryptChallenge() {
-  const copy = window.portfolioContent.opening;
-  const first = Math.floor(Math.random() * 7) + 4;
-  const second = Math.floor(Math.random() * 6) + 3;
-  challengeAnswer = first + second;
-  const options = shuffleItems([
-    challengeAnswer,
-    challengeAnswer + Math.floor(Math.random() * 3) + 1,
-    challengeAnswer - Math.floor(Math.random() * 3) - 1,
-  ]);
-
-  challengePrompt.textContent = copy.decryptKey.replace("{first}", first).replace("{second}", second);
-  challengeFeedback.textContent = copy.challengeFeedback;
-  challengeOptions.innerHTML = "";
-  options.forEach((option) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "challenge-option";
-    button.textContent = String(option).padStart(2, "0");
-    button.addEventListener("click", () => {
-      if (option === challengeAnswer) {
-        challengeFeedback.textContent = copy.keyAccepted;
-        decryptChallenge.classList.remove("is-wrong");
-        decryptChallenge.classList.add("is-solved");
-        setTimeout(enterPortfolio, 180);
-        return;
-      }
-
-      challengeFeedback.textContent = copy.wrongKey;
-      decryptChallenge.classList.add("is-wrong");
-      button.classList.add("is-wrong");
-      setTimeout(() => {
-        decryptChallenge.classList.remove("is-wrong");
-        button.classList.remove("is-wrong");
-      }, 420);
-    });
-    challengeOptions.append(button);
-  });
-}
-
-function showDecryptChallenge() {
-  if (!opening || opening.classList.contains("is-leaving")) return;
-  if (!window.portfolioContent) {
-    if (challengeWaitingForContent) return;
-    challengeWaitingForContent = true;
-    window.portfolioContentReady?.then((content) => {
-      challengeWaitingForContent = false;
-      if (content) showDecryptChallenge();
-    });
-    return;
-  }
-  if (!challengeStarted) {
-    buildDecryptChallenge();
-    challengeStarted = true;
-  }
-  decryptChallenge.hidden = false;
-  opening.classList.add("challenge-active");
-  openingEnter.setAttribute("aria-expanded", "true");
-  challengeOptions.querySelector("button")?.focus({ preventScroll: true });
-}
-
-openingEnter?.addEventListener("click", showDecryptChallenge);
-document.getElementById("skipIntro")?.addEventListener("click", enterPortfolio);
-document.getElementById("playIntro")?.addEventListener("click", () => {
+function openIntro(initial = false) {
+  if (!opening || !opening.classList.contains("is-hidden")) return;
+  clearTimeout(introTimer);
+  clearTimeout(exitTimer);
+  returnIntroFocus = initial ? null : playIntro;
   opening.classList.remove("is-hidden", "is-leaving");
   opening.removeAttribute("aria-hidden");
   body.classList.add("opening-active");
   body.classList.remove("portfolio-ready");
-  document.getElementById("skipIntro").focus();
-});
-opening?.addEventListener("keydown", (event) => { if(event.key === "Escape") enterPortfolio(); });
-opening?.addEventListener("wheel", (event) => {
-  event.preventDefault();
-  showDecryptChallenge();
-}, { passive: false, once: true });
-opening?.addEventListener("touchmove", (event) => {
-  event.preventDefault();
-  showDecryptChallenge();
-}, { passive: false, once: true });
-opening?.addEventListener("keydown", (event) => {
-  if (event.target.closest(".opening-challenge")) return;
-  if (["Enter", " ", "ArrowDown", "PageDown"].includes(event.key)) {
-    event.preventDefault();
-    showDecryptChallenge();
+  // Keep the actual portfolio in the HTML, only prevent background keyboard interaction during the brief intro.
+  for (const sibling of body.children) {
+    if (sibling === opening || ["SCRIPT","STYLE","NOSCRIPT","svg"].includes(sibling.tagName) || sibling.inert) continue;
+    sibling.inert = true;
+    blockedSiblings.push(sibling);
   }
+  skipIntro?.focus({preventScroll:true});
+  introTimer = setTimeout(enterPortfolio, introMotion.matches ? 1100 : 3000);
+}
+
+skipIntro?.addEventListener("click", enterPortfolio);
+playIntro?.addEventListener("click", () => openIntro(false));
+opening?.addEventListener("keydown", event => {
+  if (event.key === "Escape") {event.preventDefault();enterPortfolio();}
+  if (event.key === "Tab") {event.preventDefault();skipIntro?.focus();}
 });
+// Homework links and deep-linked sections remain directly accessible.
+if (!location.hash || location.hash === "#home") openIntro(true);
 
 function updateScrollState() {
   const max = document.documentElement.scrollHeight - innerHeight;
