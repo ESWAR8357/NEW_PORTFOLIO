@@ -298,10 +298,7 @@ Object.defineProperty(window, "portfolio", {
       return "Thanks for visiting the code side of my portfolio.";
     },
     skills() {
-      const skills = [
-        "HTML5", "CSS3", "JavaScript", "React", "Node.js", "Express",
-        "MongoDB", "Git", "GitHub", "Vercel", "Netlify", "Postman"
-      ];
+      const skills = window.portfolioContent?.skills.items.map(item => item.name) || ["Java", "Linux", "HTML5", "CSS3", "JavaScript", "React", "Node.js", "Express", "MongoDB", "Git", "GitHub", "Vercel", "Netlify", "npm", "VS Code", "Postman"];
       console.table(skills.map((skill, index) => ({ number: index + 1, skill })));
       return "Built with curiosity, tested with coffee.";
     },
@@ -699,4 +696,53 @@ Object.defineProperty(window, "portfolio", {
   close.addEventListener("click",()=>dialog.close());
   dialog.addEventListener("click",event=>{if(event.target===dialog)dialog.close();});
   dialog.addEventListener("close",()=>{image.removeAttribute("src");lastTrigger?.focus();});
+})();
+
+// Restore the original scrolling skills strip; settle it into the complete grid.
+(() => {
+ const section = document.querySelector(".skills-showcase");
+ const stage = section?.querySelector(".skills-stage");
+ const track = stage?.querySelector(".skills-track");
+ if (!section || !stage || !track) return;
+ const enabled = matchMedia("(min-width: 1024px) and (min-height: 650px) and (pointer: fine) and (hover: hover) and (prefers-reduced-motion: no-preference)");
+ let frame = 0, rowWidth = 0, availableWidth = 0, focused = false;
+ const clamp = value => Math.max(0,Math.min(1,value));
+ function measure() {
+   if (!enabled.matches) return;
+   availableWidth = stage.clientWidth;
+   // All rows use a fixed 112px card and 16px gap in sweep mode.
+   rowWidth = track.children.length * 112 + Math.max(0,track.children.length-1)*16;
+ }
+ function update() {
+   frame = 0;
+   if (!enabled.matches) return;
+   const r = section.getBoundingClientRect();
+   const sticky = section.querySelector(".skills-sticky");
+   const travel = Math.max(section.clientHeight-sticky.offsetHeight-90,1);
+   const progress = clamp((90-r.top)/travel);
+   const cutoff = .78;
+   const grid = focused || progress>=cutoff;
+   if (section.classList.contains("is-grid") !== grid) section.classList.toggle("is-grid",grid);
+   if (grid) { track.style.removeProperty("transform"); return; }
+   const overflow = Math.max(rowWidth-availableWidth,0);
+   const x = Math.round(-overflow*clamp(progress/cutoff));
+   track.style.transform = `translate3d(${x}px,0,0)`;
+ }
+ function requestUpdate() {if(enabled.matches && !frame) frame=requestAnimationFrame(update)}
+ function configure() {
+   section.classList.toggle("sweep-enabled",enabled.matches);
+   if (!enabled.matches) {
+     section.classList.remove("is-grid");
+     track.style.removeProperty("transform");
+     if(frame)cancelAnimationFrame(frame);
+     frame=0; return;
+   }
+   measure(); requestUpdate();
+ }
+ window.addEventListener("scroll",requestUpdate,{passive:true});
+ window.addEventListener("resize",()=>{measure();requestUpdate()},{passive:true});
+ enabled.addEventListener?.("change",configure);
+ track.addEventListener("focusin",()=>{focused=true;requestUpdate()});
+ track.addEventListener("focusout",event=>{focused=track.contains(event.relatedTarget);requestUpdate()});
+ configure();
 })();

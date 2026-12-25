@@ -515,7 +515,7 @@
     "kicker": "CHAPTER 05 / TECH ARSENAL",
     "title": "Technical Skills",
     "description": "Tools and technologies I use to build modern web experiences.",
-    "scrollCue": "Explore the tech stack",
+    "scrollCue": "Scroll to arrange the icons",
     "items": [
       {
         "short": "JAVA",
