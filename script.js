@@ -356,9 +356,7 @@ Object.defineProperty(window, "portfolio", {
     var copy = window.portfolioContent.contact.cards[6];
     overlay.hidden = true;
 
-    // Swap icon to WhatsApp
-    var iconUse = whatsappCard.querySelector(".icon use");
-    if (iconUse) iconUse.setAttribute("href", "#icon-whatsapp");
+    // The recognizable WhatsApp logo stays visible both before and after verification.
 
     // Update label
     var smallEl = whatsappCard.querySelector("small");
@@ -755,4 +753,16 @@ Object.defineProperty(window, "portfolio", {
  hint.addEventListener("click",()=>hint.setAttribute("aria-expanded",String(hint.getAttribute("aria-expanded")!=="true")));
  hint.addEventListener("keydown",event=>{if(event.key==="Escape"){close();hint.blur()}});
  document.addEventListener("pointerdown",event=>{if(!hint.contains(event.target))close()},{passive:true});
+})();
+
+// Animate decorative chapter stickers only once while entering the viewport.
+(() => {
+ if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+ const stickers=document.querySelectorAll(".micro-sticker");
+ const observer=new IntersectionObserver(entries=>{
+   for(const entry of entries) if(entry.isIntersecting) {
+     entry.target.classList.add("sticker-in-view"); observer.unobserve(entry.target);
+   }
+ },{threshold:.6});
+ stickers.forEach(sticker=>observer.observe(sticker));
 })();
