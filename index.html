@@ -228,11 +228,12 @@
             </div>
           </div>
 
-          <div class="inspect-hint profile-inspect-hint" tabindex="0" role="note" data-content-aria-label="profile.inspectLabel">
+          <button class="inspect-hint profile-inspect-hint" type="button" aria-expanded="false" aria-controls="profileInspectClue" data-content-aria-label="profile.inspectLabel">
             <svg class="icon" aria-hidden="true"><use href="#icon-code"></use></svg>
             <span class="inspect-hint-teaser" data-content="profile.inspectTeaser">Psst... curious?</span>
-            <span class="inspect-hint-reveal"><span data-content="profile.inspectReveal">Open Console with F12 and follow the clue.</span></span>
-          </div>        </div>
+            <span class="inspect-hint-badge" aria-hidden="true">SECRET CLUE <span>✦</span></span>
+            <span id="profileInspectClue" class="inspect-hint-reveal"><span data-content="profile.inspectReveal">Open Console with F12 and follow the clue.</span></span>
+          </button>        </div>
       </section>
           <div class="hero-filmstrip" aria-hidden="true"><span>01 / EARTH-2026</span><span>— A DEVELOPER UNIVERSE —</span><span>SCROLL TO EXPLORE ↓</span></div>
         </section>

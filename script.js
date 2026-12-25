@@ -746,3 +746,13 @@ Object.defineProperty(window, "portfolio", {
  track.addEventListener("focusout",event=>{focused=track.contains(event.relatedTarget);requestUpdate()});
  configure();
 })();
+
+// Click/tap also reveals the clue for touch and keyboard visitors.
+(() => {
+ const hint = document.querySelector("button.profile-inspect-hint");
+ if (!hint) return;
+ const close = () => hint.setAttribute("aria-expanded","false");
+ hint.addEventListener("click",()=>hint.setAttribute("aria-expanded",String(hint.getAttribute("aria-expanded")!=="true")));
+ hint.addEventListener("keydown",event=>{if(event.key==="Escape"){close();hint.blur()}});
+ document.addEventListener("pointerdown",event=>{if(!hint.contains(event.target))close()},{passive:true});
+})();
