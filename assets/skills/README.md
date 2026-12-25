@@ -1,0 +1,1 @@
+Skill icons from https://skillicons.dev/ (https://github.com/tandpfun/skill-icons), locally cached to remove third-party requests and allow offline portfolio previews. Product marks belong to their respective owners.

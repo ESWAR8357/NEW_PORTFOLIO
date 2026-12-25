@@ -14,8 +14,7 @@ let challengeAnswer = null;
 let challengeStarted = false;
 let challengeWaitingForContent = false;
 
-body.classList.add("opening-active");
-body.classList.remove("portfolio-ready");
+body.classList.add("portfolio-ready");
 
 function enterPortfolio() {
   if (!opening || opening.classList.contains("is-leaving")) return;
@@ -23,11 +22,13 @@ function enterPortfolio() {
   opening.classList.add("is-leaving");
   setTimeout(() => {
     opening.classList.add("is-hidden");
+    opening.classList.remove("is-leaving");
+    opening.setAttribute("aria-hidden","true");
     body.classList.remove("opening-active");
     body.classList.add("portfolio-ready");
     document.dispatchEvent(new Event("portfolio:ready"));
     scrollTo({ top: 0, left: 0, behavior: "instant" });
-  }, 620);
+  }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 620);
 }
 
 function shuffleItems(items) {
@@ -99,6 +100,15 @@ function showDecryptChallenge() {
 }
 
 openingEnter?.addEventListener("click", showDecryptChallenge);
+document.getElementById("skipIntro")?.addEventListener("click", enterPortfolio);
+document.getElementById("playIntro")?.addEventListener("click", () => {
+  opening.classList.remove("is-hidden", "is-leaving");
+  opening.removeAttribute("aria-hidden");
+  body.classList.add("opening-active");
+  body.classList.remove("portfolio-ready");
+  document.getElementById("skipIntro").focus();
+});
+opening?.addEventListener("keydown", (event) => { if(event.key === "Escape") enterPortfolio(); });
 opening?.addEventListener("wheel", (event) => {
   event.preventDefault();
   showDecryptChallenge();
@@ -113,28 +123,6 @@ opening?.addEventListener("keydown", (event) => {
     event.preventDefault();
     showDecryptChallenge();
   }
-});
-
-const savedTheme = localStorage.getItem("theme");
-if (savedTheme === "light") {
-  body.classList.remove("dark");
-} else {
-  body.classList.add("dark");
-}
-
-document.getElementById("themeToggle").addEventListener("click", () => {
-  body.classList.toggle("dark");
-  localStorage.setItem("theme", body.classList.contains("dark") ? "dark" : "light");
-});
-
-document.querySelectorAll(".swatch").forEach((button) => {
-  button.addEventListener("click", () => {
-    document.querySelectorAll(".swatch").forEach((item) => item.classList.remove("active"));
-    button.classList.add("active");
-    root.style.setProperty("--primary", button.dataset.color);
-    root.style.setProperty("--secondary", button.dataset.dark);
-    root.style.setProperty("--accent-gradient", button.dataset.gradient || "linear-gradient(135deg, " + button.dataset.color + ", " + button.dataset.dark + ")");
-  });
 });
 
 function updateScrollState() {
@@ -189,294 +177,12 @@ document.addEventListener("keydown", (event) => {
 document.addEventListener("click", (event) => {
   if (topNav && !topNav.contains(event.target)) closeMenu();
 });
-const cursorField = document.getElementById("cursorField");
+document.querySelectorAll(".skill-logo img").forEach(img => { const fallback = () => { img.hidden = true; }; img.addEventListener("error",fallback); if (img.complete && img.naturalWidth === 0) fallback(); });
 
-if (cursorField) {
-  const context = cursorField.getContext("2d", { alpha: true });
-  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-  const coarsePointer = matchMedia("(pointer: coarse)");
-  const pointer = {
-    x: 0,
-    y: 0,
-    targetX: 0,
-    targetY: 0,
-    glowX: innerWidth * 0.7,
-    glowY: innerHeight * 0.5,
-    targetGlowX: innerWidth * 0.7,
-    targetGlowY: innerHeight * 0.5,
-  };
-  let points = [];
-  let connections = [];
-  let frameId = 0;
-  let width = 0;
-  let height = 0;
-  let dpr = 1;
-  let cursorReady = false;
-
-  function buildSphere() {
-    const count = coarsePointer.matches ? 34 : Math.min(72, Math.max(48, Math.floor(width / 22)));
-    const goldenAngle = Math.PI * (3 - Math.sqrt(5));
-
-    points = Array.from({ length: count }, (_, index) => {
-      const y = 1 - (index / (count - 1)) * 2;
-      const radius = Math.sqrt(1 - y * y);
-      const theta = goldenAngle * index;
-      return {
-        x: Math.cos(theta) * radius,
-        y,
-        z: Math.sin(theta) * radius,
-        color: index % 4 === 0 ? "20,184,166" : "141,84,255",
-      };
-    });
-
-    connections = [];
-    points.forEach((point, index) => {
-      const nearest = points
-        .map((other, otherIndex) => ({
-          index: otherIndex,
-          distance: Math.hypot(point.x - other.x, point.y - other.y, point.z - other.z),
-        }))
-        .filter((item) => item.index !== index)
-        .sort((a, b) => a.distance - b.distance)
-        .slice(0, 1);
-
-      nearest.forEach((item) => {
-        if (index < item.index) connections.push([index, item.index]);
-      });
-    });
-  }
-
-  function resizeCursorField() {
-    width = innerWidth;
-    height = innerHeight;
-    dpr = Math.min(devicePixelRatio || 1, 1.25);
-    cursorField.width = Math.round(width * dpr);
-    cursorField.height = Math.round(height * dpr);
-    cursorField.style.width = width + "px";
-    cursorField.style.height = height + "px";
-    context.setTransform(dpr, 0, 0, dpr, 0, 0);
-    buildSphere();
-    drawCursorField();
-  }
-
-  function initCursorField() {
-    if (cursorReady) return;
-    cursorReady = true;
-    resizeCursorField();
-
-    if (!coarsePointer.matches && !reducedMotion.matches) {
-      addEventListener("pointermove", updatePointer, { passive: true });
-    }
-
-    addEventListener("resize", resizeCursorField, { passive: true });
-  }
-
-  function updatePointer(event) {
-    if (!body.classList.contains("bg-mode-particles")) return;
-    pointer.targetX = (event.clientX / width - 0.5) * 0.7;
-    pointer.targetY = (event.clientY / height - 0.5) * 0.55;
-    pointer.targetGlowX = event.clientX;
-    pointer.targetGlowY = event.clientY;
-    startPointerAnimation();
-  }
-
-  function drawCursorField() {
-    context.clearRect(0, 0, width, height);
-
-    const centerX = (width > 900 ? width * 0.7 : width * 0.5) + pointer.x * 36;
-    const centerY = height * 0.52 + pointer.y * 28;
-    const sphereRadius = Math.min(width, height) * (width > 900 ? 0.34 : 0.3);
-    const cosY = Math.cos(pointer.x);
-    const sinY = Math.sin(pointer.x);
-    const cosX = Math.cos(pointer.y);
-    const sinX = Math.sin(pointer.y);
-    const darkMode = document.body.classList.contains("dark");
-
-    const cursorGlow = context.createRadialGradient(
-      pointer.glowX,
-      pointer.glowY,
-      0,
-      pointer.glowX,
-      pointer.glowY,
-      Math.min(260, sphereRadius)
-    );
-    cursorGlow.addColorStop(0, darkMode ? "rgba(20,184,166,0.12)" : "rgba(20,184,166,0.07)");
-    cursorGlow.addColorStop(0.45, darkMode ? "rgba(141,84,255,0.08)" : "rgba(141,84,255,0.045)");
-    cursorGlow.addColorStop(1, "rgba(141,84,255,0)");
-    context.fillStyle = cursorGlow;
-    context.fillRect(0, 0, width, height);
-
-    const sphereGlow = context.createRadialGradient(centerX, centerY, 0, centerX, centerY, sphereRadius * 1.35);
-    sphereGlow.addColorStop(0, darkMode ? "rgba(141,84,255,0.12)" : "rgba(141,84,255,0.065)");
-    sphereGlow.addColorStop(0.65, darkMode ? "rgba(20,184,166,0.035)" : "rgba(20,184,166,0.02)");
-    sphereGlow.addColorStop(1, "rgba(141,84,255,0)");
-    context.fillStyle = sphereGlow;
-    context.fillRect(centerX - sphereRadius * 1.4, centerY - sphereRadius * 1.4, sphereRadius * 2.8, sphereRadius * 2.8);
-
-    const projected = points.map((point) => {
-      const rotatedX = point.x * cosY - point.z * sinY;
-      const rotatedZ = point.x * sinY + point.z * cosY;
-      const rotatedY = point.y * cosX - rotatedZ * sinX;
-      const depth = point.y * sinX + rotatedZ * cosX;
-      const scale = 0.78 + (depth + 1) * 0.22;
-
-      return {
-        x: centerX + rotatedX * sphereRadius * scale,
-        y: centerY + rotatedY * sphereRadius * scale,
-        depth,
-        color: point.color,
-      };
-    });
-
-    context.globalCompositeOperation = darkMode ? "lighter" : "source-over";
-    connections.forEach(([fromIndex, toIndex]) => {
-      const from = projected[fromIndex];
-      const to = projected[toIndex];
-      const depth = (from.depth + to.depth + 2) / 4;
-      if (depth < 0.22) return;
-
-      context.beginPath();
-      context.moveTo(from.x, from.y);
-      context.lineTo(to.x, to.y);
-      context.strokeStyle = "rgba(141,84,255," + (depth * 0.2) + ")";
-      context.lineWidth = 0.45 + depth * 0.55;
-      context.stroke();
-    });
-
-    [...projected].sort((a, b) => a.depth - b.depth).forEach((point) => {
-      const normalizedDepth = (point.depth + 1) / 2;
-      const size = 0.75 + normalizedDepth * 2.6;
-      const alpha = 0.14 + normalizedDepth * 0.72;
-
-      context.beginPath();
-      context.arc(point.x, point.y, size, 0, Math.PI * 2);
-      context.fillStyle = "rgba(" + point.color + "," + alpha + ")";
-      context.shadowBlur = 0;
-      context.fill();
-
-      if (normalizedDepth > 0.78) {
-        context.beginPath();
-        context.arc(point.x, point.y, size * 2.2, 0, Math.PI * 2);
-        context.fillStyle = "rgba(" + point.color + ",0.07)";
-        context.fill();
-      }
-    });
-
-    context.shadowBlur = 0;
-    context.globalCompositeOperation = "source-over";
-  }
-
-  function animateToPointer() {
-    pointer.x += (pointer.targetX - pointer.x) * 0.075;
-    pointer.y += (pointer.targetY - pointer.y) * 0.075;
-    pointer.glowX += (pointer.targetGlowX - pointer.glowX) * 0.12;
-    pointer.glowY += (pointer.targetGlowY - pointer.glowY) * 0.12;
-    drawCursorField();
-
-    const remaining =
-      Math.abs(pointer.targetX - pointer.x) +
-      Math.abs(pointer.targetY - pointer.y) +
-      Math.abs(pointer.targetGlowX - pointer.glowX) / Math.max(width, 1) +
-      Math.abs(pointer.targetGlowY - pointer.glowY) / Math.max(height, 1);
-
-    if (remaining > 0.002 && !document.hidden) {
-      frameId = requestAnimationFrame(animateToPointer);
-    } else {
-      frameId = 0;
-    }
-  }
-
-  function startPointerAnimation() {
-    if (reducedMotion.matches || coarsePointer.matches || frameId) return;
-    frameId = requestAnimationFrame(animateToPointer);
-  }
-
-  if (body.classList.contains("portfolio-ready")) {
-    initCursorField();
-  } else {
-    document.addEventListener("portfolio:ready", initCursorField, { once: true });
-  }
-
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) {
-      cancelAnimationFrame(frameId);
-      frameId = 0;
-    } else if (cursorReady) {
-      drawCursorField();
-    }
-  });
-
-  reducedMotion.addEventListener?.("change", () => {
-    cancelAnimationFrame(frameId);
-    frameId = 0;
-    if (cursorReady) drawCursorField();
-  });
-}
-const skillsShowcase = document.querySelector(".skills-showcase");
-const skillsStage = document.querySelector(".skills-stage");
-const skillsTrack = document.querySelector(".skills-track");
-const skillsReducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-const skillsMobile = matchMedia("(max-width: 760px)");
-
-function updateSkillsShowcase() {
-  if (!skillsShowcase || !skillsStage || !skillsTrack) return;
-
-  if (skillsMobile.matches || skillsReducedMotion.matches) {
-    skillsShowcase.classList.add("is-grid");
-    skillsTrack.style.transform = "none";
-    return;
-  }
-
-  const rect = skillsShowcase.getBoundingClientRect();
-  const scrollDistance = Math.max(skillsShowcase.offsetHeight - innerHeight, 1);
-  const progress = Math.min(1, Math.max(0, -rect.top / scrollDistance));
-  const gridStart = 0.72;
-
-  if (progress >= gridStart) {
-    skillsShowcase.classList.add("is-grid");
-    skillsTrack.style.transform = "none";
-    return;
-  }
-
-  skillsShowcase.classList.remove("is-grid");
-  const travelProgress = progress / gridStart;
-  const startX = skillsStage.clientWidth * 0.48;
-  const overflow = Math.max(skillsTrack.scrollWidth - skillsStage.clientWidth, 0);
-  const endX = -(overflow + skillsStage.clientWidth * 0.18);
-  const currentX = startX + (endX - startX) * travelProgress;
-  skillsTrack.style.transform = "translate3d(" + currentX + "px, 0, 0)";
-}
-
-addEventListener("scroll", updateSkillsShowcase, { passive: true });
-addEventListener("resize", updateSkillsShowcase, { passive: true });
-skillsMobile.addEventListener?.("change", updateSkillsShowcase);
-skillsReducedMotion.addEventListener?.("change", updateSkillsShowcase);
-updateSkillsShowcase();
-const contactShowcase = document.querySelector(".contact-showcase");
-const contactReducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-const contactMobile = matchMedia("(max-width: 760px)");
-
-function updateContactShowcase() {
-  if (!contactShowcase) return;
-
-  if (contactMobile.matches || contactReducedMotion.matches) {
-    contactShowcase.classList.add("is-active");
-    contactShowcase.style.setProperty("--contact-progress", "1");
-    return;
-  }
-
-  const rect = contactShowcase.getBoundingClientRect();
-  const scrollDistance = Math.max(contactShowcase.offsetHeight - innerHeight, 1);
-  const progress = Math.min(1, Math.max(0, -rect.top / scrollDistance));
-  contactShowcase.style.setProperty("--contact-progress", progress.toFixed(3));
-  contactShowcase.classList.toggle("is-active", progress > 0.08 || rect.top < innerHeight * 0.72);
-}
-
-addEventListener("scroll", updateContactShowcase, { passive: true });
-addEventListener("resize", updateContactShowcase, { passive: true });
-contactMobile.addEventListener?.("change", updateContactShowcase);
-contactReducedMotion.addEventListener?.("change", updateContactShowcase);
-updateContactShowcase();
+document.querySelectorAll(".education-score").forEach(button => button.addEventListener("click", () => {
+  const reveal = button.classList.toggle("score-revealed");
+  button.setAttribute("aria-pressed", String(reveal));
+}));
 const consoleTitleStyle = [
   "display:block",
   "padding:18px 24px",
@@ -592,10 +298,7 @@ Object.defineProperty(window, "portfolio", {
       return "Thanks for visiting the code side of my portfolio.";
     },
     skills() {
-      const skills = [
-        "HTML5", "CSS3", "JavaScript", "React", "Node.js", "Express",
-        "MongoDB", "Git", "GitHub", "Vercel", "Netlify", "Postman"
-      ];
+      const skills = window.portfolioContent?.skills.items.map(item => item.name) || ["Java", "Linux", "HTML5", "CSS3", "JavaScript", "React", "Node.js", "Express", "MongoDB", "Git", "GitHub", "Vercel", "Netlify", "npm", "VS Code", "Postman"];
       console.table(skills.map((skill, index) => ({ number: index + 1, skill })));
       return "Built with curiosity, tested with coffee.";
     },
@@ -619,88 +322,6 @@ Object.defineProperty(window, "portfolio", {
     secret: launchInspectSurprise,
   }),
 });
-const skillsSticky = document.querySelector(".skills-sticky");
-const skillsPointerGlow = document.querySelector(".skills-pointer-glow");
-
-if (skillsSticky && skillsPointerGlow && !matchMedia("(pointer: coarse)").matches) {
-  let skillsPointerFrame = 0;
-  let skillsPointerX = 0;
-  let skillsPointerY = 0;
-
-  skillsSticky.addEventListener("pointermove", (event) => {
-    const bounds = skillsSticky.getBoundingClientRect();
-    skillsPointerX = event.clientX - bounds.left;
-    skillsPointerY = event.clientY - bounds.top;
-    if (skillsPointerFrame) return;
-    skillsPointerFrame = requestAnimationFrame(() => {
-      skillsPointerGlow.style.setProperty("--pointer-x", skillsPointerX + "px");
-      skillsPointerGlow.style.setProperty("--pointer-y", skillsPointerY + "px");
-      skillsSticky.classList.add("is-pointer-active");
-      skillsPointerFrame = 0;
-    });
-  }, { passive: true });
-
-  skillsSticky.addEventListener("pointerleave", () => {
-    skillsSticky.classList.remove("is-pointer-active");
-  });
-}
-const backgroundModeButtons = [...document.querySelectorAll("[data-bg-mode]")];
-const backgroundModes = ["particles", "silk", "rays", "minimal"];
-
-function setBackgroundMode(mode, persist = true) {
-  const safeMode = backgroundModes.includes(mode) ? mode : "particles";
-  backgroundModes.forEach((item) => body.classList.remove("bg-mode-" + item));
-  body.classList.add("bg-mode-" + safeMode);
-
-  backgroundModeButtons.forEach((button) => {
-    const active = button.dataset.bgMode === safeMode;
-    button.classList.toggle("active", active);
-    button.setAttribute("aria-pressed", String(active));
-  });
-
-  if (persist) localStorage.setItem("background-mode", safeMode);
-}
-
-backgroundModeButtons.forEach((button) => {
-  button.addEventListener("click", () => setBackgroundMode(button.dataset.bgMode));
-});
-
-const backgroundPreferenceVersion = "effects-v2";
-if (localStorage.getItem("background-mode-version") !== backgroundPreferenceVersion) {
-  localStorage.setItem("background-mode", "particles");
-  localStorage.setItem("background-mode-version", backgroundPreferenceVersion);
-}
-setBackgroundMode(localStorage.getItem("background-mode") || "particles", false);
-
-const themePanel = document.getElementById("themePanel");
-const themeLauncher = document.getElementById("themeLauncher");
-
-function setThemePanelOpen(open) {
-  if (!themePanel || !themeLauncher) return;
-  themePanel.classList.toggle("is-open", open);
-  themeLauncher.setAttribute("aria-expanded", String(open));
-  const appearanceCopy = window.portfolioContent?.appearance;
-  if (appearanceCopy) {
-    themeLauncher.setAttribute("aria-label", open ? appearanceCopy.close : appearanceCopy.open);
-  }
-}
-
-themeLauncher?.addEventListener("click", (event) => {
-  event.stopPropagation();
-  setThemePanelOpen(!themePanel.classList.contains("is-open"));
-});
-
-document.addEventListener("click", (event) => {
-  if (themePanel && !themePanel.contains(event.target)) setThemePanelOpen(false);
-});
-
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") {
-    setThemePanelOpen(false);
-    themeLauncher?.focus();
-  }
-});
-
 // WhatsApp verification modal
 (function () {
   var VERIFICATION_CODE = "TDR";
@@ -735,9 +356,7 @@ document.addEventListener("keydown", (event) => {
     var copy = window.portfolioContent.contact.cards[6];
     overlay.hidden = true;
 
-    // Swap icon to WhatsApp
-    var iconUse = whatsappCard.querySelector(".icon use");
-    if (iconUse) iconUse.setAttribute("href", "#icon-whatsapp");
+    // The recognizable WhatsApp logo stays visible both before and after verification.
 
     // Update label
     var smallEl = whatsappCard.querySelector("small");
@@ -829,7 +448,7 @@ document.addEventListener("keydown", (event) => {
   });
 })();
 
-// AI portfolio assistant: calls the server-side Ollama endpoint and renders only safe text/section links.
+// AI portfolio assistant: calls the server-side Gemini endpoint and renders only safe text/section links.
 (() => {
   const panel = document.getElementById("chatPanel");
   const launcher = document.getElementById("chatLauncher");
@@ -884,6 +503,7 @@ document.addEventListener("keydown", (event) => {
     setBusy(true);
 
     try {
+      if (location.protocol === "file:") throw new Error("OFFLINE_REVIEW");
       const response = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -902,12 +522,12 @@ document.addEventListener("keydown", (event) => {
         : "I couldn't find an answer in the portfolio details. Try asking about a project, skill, or experience.";
       conversation.push({ role: "assistant", content: answer });
       pending.remove();
-      addMessage(answer, "assistant");
+      addMessage(result.source === "portfolio-faq" ? "Portfolio FAQ (AI unavailable): " + answer : answer, "assistant");
     } catch (error) {
       pending.remove();
-      const text = error.message === "AI_SETUP_REQUIRED"
-        ? "The AI assistant is not configured yet. Please try again later."
-        : error.message || "I couldn't reach the AI assistant. Please try again or use the Contact section.";
+      const fallback = window.portfolioFaq?.(clean, window.portfolioContent);
+      const text = fallback ? "Portfolio FAQ (AI unavailable): " + fallback
+        : "I couldn't reach the assistant. Please try again or use the Contact section.";
       addMessage(text, "assistant");
     } finally {
       setBusy(false);
@@ -944,3 +564,205 @@ document.addEventListener("keydown", (event) => {
   });
 })();
 
+
+// Low-cost cinematic enhancements: no canvas, no forced cursor replacement, no touch traces.
+// Only activate desktop effects for fine pointers and when reduced motion is not requested.
+(() => {
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const fine = matchMedia("(pointer: fine) and (hover: hover)");
+  const ring = document.getElementById("cursorOrbit");
+  let raf = 0, x = 0, y = 0, active = false, interactive = false, nextInteractive = false;
+  const clear = () => {
+    active = interactive = nextInteractive = false;
+    ring?.classList.remove("is-visible", "is-interactive");
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+  };
+  const render = () => {
+    raf = 0;
+    if (!ring || !fine.matches || motion.matches) { clear(); return; }
+    ring.style.transform = `translate3d(${x}px,${y}px,0)`;
+    if (!active) { active = true; ring.classList.add("is-visible"); }
+    if (interactive !== nextInteractive) {
+      interactive = nextInteractive;
+      ring.classList.toggle("is-interactive", interactive);
+    }
+  };
+  document.addEventListener("pointermove", event => {
+    if (event.pointerType !== "mouse" || !fine.matches || motion.matches) return;
+    x = event.clientX; y = event.clientY;
+    nextInteractive = !!event.target.closest?.("a,button,input,summary,[role=link]");
+    if (!raf) raf = requestAnimationFrame(render);
+  },{passive:true});
+  document.addEventListener("pointerout",event => {if (!event.relatedTarget) clear();});
+  window.addEventListener("blur",clear);
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)clear();});
+  motion.addEventListener?.("change",clear);
+  fine.addEventListener?.("change",clear);
+
+  // Assemble each skill tile once as it enters view; no scroll lock or polling.
+  if (!motion.matches && "IntersectionObserver" in window) {
+    const stack = document.querySelector(".skills-stage");
+    if (stack) {
+      const skills = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          stack.classList.add("skills-arrive");
+          skills.disconnect();
+        }
+      }, {threshold:.12});
+      skills.observe(stack);
+    }
+    const hero = document.querySelector(".hero");
+    if (hero) {
+      const heroObserver = new IntersectionObserver(([entry]) =>
+        hero.classList.toggle("hero-in-view", entry.isIntersecting), {threshold:0});
+      heroObserver.observe(hero);
+    }
+  }
+
+  // Animate headings and cards on entry; make keyboard-focused cards immediately readable.
+  const reveal = document.querySelectorAll(".section-head,.education-card,.experience-card,.project-card,.credly-showcase,.certificate-card,.contact-card");
+  if (!motion.matches && "IntersectionObserver" in window) {
+    document.body.classList.add("motion-enabled");
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("reveal-in");
+          io.unobserve(entry.target);
+        }
+      });
+    },{threshold:.08,rootMargin:"0px 0px 25px 0px"});
+    reveal.forEach((element,index) => {
+      element.classList.add("reveal-ready");
+      element.style.setProperty("--reveal-delay", `${(index%3)*44}ms`);
+      io.observe(element);
+    });
+    motion.addEventListener?.("change",()=> {
+      if(motion.matches){document.body.classList.remove("motion-enabled");io.disconnect();}
+    });
+  }
+})();
+
+// Restore the classic white mode alongside the muted cinematic dark mode.
+(() => {
+  const toggle = document.getElementById("themeToggle");
+  const label = document.getElementById("themeLabel");
+  const glyph = document.getElementById("themeGlyph");
+  const key = "eswar-verse-theme";
+  let saved = null;
+  try { saved = localStorage.getItem(key) || localStorage.getItem("theme"); } catch {}
+  function applyTheme(mode, persist = false) {
+    const light = mode === "light";
+    document.body.classList.toggle("light",light);
+    document.body.classList.toggle("dark",!light);
+    document.documentElement.style.colorScheme = light ? "light" : "dark";
+    toggle?.setAttribute("aria-pressed",String(light));
+    toggle?.setAttribute("aria-label", light ? "Switch to dark theme" : "Switch to light theme");
+    toggle?.setAttribute("title",light ? "Switch to dark theme" : "Switch to light theme");
+    if(label) label.textContent=light ? "Dark" : "Light";
+    if(glyph) glyph.innerHTML = light ? '<svg class="theme-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.8 8.8 0 1 0 20 15.5Z"/></svg>' : '<svg class="theme-symbol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>';
+    if(persist) try { localStorage.setItem(key,light ? "light" : "dark"); } catch {}
+  }
+  applyTheme(saved === "light" ? "light" : "dark");
+  toggle?.addEventListener("click", () => applyTheme(document.body.classList.contains("light") ? "dark" : "light",true));
+})();
+
+// Click any captured screenshot to inspect it at readable size.
+(() => {
+  const dialog = document.getElementById("projectPreviewDialog");
+  const heading = document.getElementById("projectPreviewTitle");
+  const label = document.getElementById("projectPreviewMeta");
+  const image = document.getElementById("projectPreviewImage");
+  const live = document.getElementById("projectPreviewLive");
+  const close = document.getElementById("projectPreviewClose");
+  let lastTrigger = null;
+  if(!dialog || !heading || !label || !image || !live || !close) return;
+  document.querySelectorAll(".project-preview").forEach(button => {
+    button.addEventListener("click", () => {
+      const thumb = button.querySelector("img");
+      const link = button.closest(".project-card")?.querySelector(".project-links a");
+      heading.textContent=button.dataset.previewTitle;
+      label.textContent=button.dataset.previewLabel;
+      image.src=thumb.currentSrc || thumb.src;
+      image.alt=thumb.alt;
+      if(link) live.href=link.href;
+      lastTrigger=button;
+      dialog.showModal();
+      close.focus();
+    });
+  });
+  close.addEventListener("click",()=>dialog.close());
+  dialog.addEventListener("click",event=>{if(event.target===dialog)dialog.close();});
+  dialog.addEventListener("close",()=>{image.removeAttribute("src");lastTrigger?.focus();});
+})();
+
+// Restore the original scrolling skills strip; settle it into the complete grid.
+(() => {
+ const section = document.querySelector(".skills-showcase");
+ const stage = section?.querySelector(".skills-stage");
+ const track = stage?.querySelector(".skills-track");
+ if (!section || !stage || !track) return;
+ const enabled = matchMedia("(min-width: 1024px) and (min-height: 650px) and (pointer: fine) and (hover: hover) and (prefers-reduced-motion: no-preference)");
+ let frame = 0, rowWidth = 0, availableWidth = 0, focused = false;
+ const clamp = value => Math.max(0,Math.min(1,value));
+ function measure() {
+   if (!enabled.matches) return;
+   availableWidth = stage.clientWidth;
+   // All rows use a fixed 112px card and 16px gap in sweep mode.
+   rowWidth = track.children.length * 112 + Math.max(0,track.children.length-1)*16;
+ }
+ function update() {
+   frame = 0;
+   if (!enabled.matches) return;
+   const r = section.getBoundingClientRect();
+   const sticky = section.querySelector(".skills-sticky");
+   const travel = Math.max(section.clientHeight-sticky.offsetHeight-90,1);
+   const progress = clamp((90-r.top)/travel);
+   const cutoff = .78;
+   const grid = focused || progress>=cutoff;
+   if (section.classList.contains("is-grid") !== grid) section.classList.toggle("is-grid",grid);
+   if (grid) { track.style.removeProperty("transform"); return; }
+   const overflow = Math.max(rowWidth-availableWidth,0);
+   const x = Math.round(-overflow*clamp(progress/cutoff));
+   track.style.transform = `translate3d(${x}px,0,0)`;
+ }
+ function requestUpdate() {if(enabled.matches && !frame) frame=requestAnimationFrame(update)}
+ function configure() {
+   section.classList.toggle("sweep-enabled",enabled.matches);
+   if (!enabled.matches) {
+     section.classList.remove("is-grid");
+     track.style.removeProperty("transform");
+     if(frame)cancelAnimationFrame(frame);
+     frame=0; return;
+   }
+   measure(); requestUpdate();
+ }
+ window.addEventListener("scroll",requestUpdate,{passive:true});
+ window.addEventListener("resize",()=>{measure();requestUpdate()},{passive:true});
+ enabled.addEventListener?.("change",configure);
+ track.addEventListener("focusin",()=>{focused=true;requestUpdate()});
+ track.addEventListener("focusout",event=>{focused=track.contains(event.relatedTarget);requestUpdate()});
+ configure();
+})();
+
+// Click/tap also reveals the clue for touch and keyboard visitors.
+(() => {
+ const hint = document.querySelector("button.profile-inspect-hint");
+ if (!hint) return;
+ const close = () => hint.setAttribute("aria-expanded","false");
+ hint.addEventListener("click",()=>hint.setAttribute("aria-expanded",String(hint.getAttribute("aria-expanded")!=="true")));
+ hint.addEventListener("keydown",event=>{if(event.key==="Escape"){close();hint.blur()}});
+ document.addEventListener("pointerdown",event=>{if(!hint.contains(event.target))close()},{passive:true});
+})();
+
+// Animate decorative chapter stickers only once while entering the viewport.
+(() => {
+ if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+ const stickers=document.querySelectorAll(".micro-sticker");
+ const observer=new IntersectionObserver(entries=>{
+   for(const entry of entries) if(entry.isIntersecting) {
+     entry.target.classList.add("sticker-in-view"); observer.unobserve(entry.target);
+   }
+ },{threshold:.6});
+ stickers.forEach(sticker=>observer.observe(sticker));
+})();
